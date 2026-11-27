@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Logistics, Customs & Dispatch Team — Pacific Cargo Line | ACES INTELLIGENCE | AGENTS</title>
+  <meta name="description" content="Test how Marco, Sana, Gabe, and Lia calculate multi-currency CIF quotes, monitor container exceptions, coordinate carrier dispatch, and keep overseas consignees informed.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/agents.css">
+  <script src="assets/aces-logo.js" defer></script>
+  <style>:root { --sample-accent: #0E4C75; }</style>
+</head>
+<body>
+
+  <!-- ACES Agents Top Switcher Bar -->
+  <div class="agents-top-bar">
+    <div class="agents-top-bar__inner">
+      <a class="agents-top-bar__brand" href="index.html">
+        <aces-logo size="30" theme="dark" wordmark="hide" animate="none" label="Aces Intelligence"></aces-logo>
+        <span>ACES AGENTS</span>
+        <span class="agents-top-bar__pill">Sample 6 of 6</span>
+      </a>
+      <nav class="agents-top-bar__nav" aria-label="Switch AI employee company samples">
+        <a class="agents-top-bar__link" href="index.html">← All 6 Agents</a>
+        <a class="agents-top-bar__link" href="agent1.html">1. Sales & Leads</a>
+        <a class="agents-top-bar__link" href="agent2.html">2. Clinic Support</a>
+        <a class="agents-top-bar__link" href="agent3.html">3. Real Estate</a>
+        <a class="agents-top-bar__link" href="agent4.html">4. E-Commerce Ops</a>
+        <a class="agents-top-bar__link" href="agent5.html">5. Finance & HR</a>
+        <a class="agents-top-bar__link is-active" href="agent6.html">6. Logistics & Trade</a>
+      </nav>
+      <a class="agents-top-bar__cta" href="mailto:acesintelligenceph@gmail.com?subject=Deploy%20AI%20Team%20-%20Pacific%20Cargo%20Line">Hire this AI team →</a>
+    </div>
+  </div>
+
+  <!-- Dedicated Company Header -->
+  <header class="company-header">
+    <div class="container company-header__inner">
+      <div class="company-brand">
+        <span class="company-brand__mark">PC</span>
+        <div>
+          <span class="company-brand__name">Pacific Cargo Line</span>
+          <span class="company-brand__sub">Cross-Border Freight & Wholesale Dispatch · 4 Active AI Employees</span>
+        </div>
+      </div>
+      <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--ag-muted);">Aces Intelligence Powered · Dedicated Sample Website</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Company Hero + Live Selectable AI / API Service Provider Dock -->
+    <section class="company-hero">
+      <div class="container">
+        <div class="company-hero__grid">
+          <div>
+            <span class="eyebrow">AI Employee Sample 6 · Pacific Cargo Line</span>
+            <h1>Quote international freight in seconds and alert buyers before port delays escalate.</h1>
+            <p>Test how Marco, Sana, Gabe, and Lia calculate multi-currency CIF quotes, monitor container exceptions, coordinate carrier dispatch, and keep overseas consignees informed.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btn--primary" href="#agent-simulator">Test Live AI Employees ↓</a>
+              <a class="btn btn--secondary" href="#agent-roster">View 4 AI Roles</a>
+            </div>
+          </div>
+          <div class="company-hero__img">
+            <img src="assets/agent-logistics.jpg" alt="Export cold-chain crates and international freight cargo">
+          </div>
+        </div>
+
+        <!-- Selectable AI / API Service Provider Dock -->
+        <div class="provider-dock" id="providerDock" aria-label="Select AI and API service provider"></div>
+      </div>
+    </section>
+
+    <!-- Live KPIs + 4 Tailored AI Employees + Interactive Simulator -->
+    <section class="section" id="agent-roster">
+      <div class="container">
+        <div class="kpi-strip" id="companyKpis"></div>
+
+        <div class="section-header">
+          <span class="eyebrow">Tailored Digital Workforce</span>
+          <h2>4 AI Employees configured for Pacific Cargo Line</h2>
+          <p>Pause or activate any AI employee below—each runs on your chosen AI/API provider above with dedicated tool permissions.</p>
+        </div>
+
+        <div class="roster-grid" id="agentRosterGrid"></div>
+
+        <!-- Live Interactive Scenario Simulator & API Trace -->
+        <div class="sim-grid" id="agent-simulator">
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Interactive AI Employee Workbench</h2>
+              <span style="font-size:12px; color:var(--ag-muted);">Run a scenario or type a custom instruction</span>
+            </div>
+            <div class="panel__body">
+              <div class="scenario-chips" id="scenarioChips" role="tablist" aria-label="Company agent scenarios"></div>
+
+              <form class="custom-cmd-form" id="customCmdForm">
+                <input id="customCmdInput" type="text" class="ag-input" placeholder="Give your AI team a custom instruction for Pacific Cargo Line..." required>
+                <button type="submit" class="btn btn--navy">Run with Active AI →</button>
+              </form>
+
+              <div class="agent-output-card" id="agentOutputCard" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <aside class="panel" aria-label="Live AI API execution trace">
+            <div class="panel__head">
+              <h3>Live API &amp; Action Trace</h3>
+              <span style="font-family:var(--font-mono); font-size:11px; color:var(--ag-green); font-weight:700;">LIVE</span>
+            </div>
+            <div class="panel__body">
+              <div class="trace-list" id="apiTraceList"></div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Tailored Capabilities Summary -->
+        <div class="cap-grid">
+          <div class="cap-card"><h3>Instant Multi-Currency Freight Quotes</h3><p>Calculates sea/air options, volume weight, and Incoterms in SGD, USD, AUD, JPY, or EUR in seconds.</p></div>
+          <div class="cap-card"><h3>Proactive Delay Management</h3><p>Spots vessel or customs exceptions early and alerts buyers before they have to chase your ops desk.</p></div>
+          <div class="cap-card"><h3>End-to-End Dispatch & Docs</h3><p>Generates gate passes, bills of lading checklists, and timezone-aware consignee updates automatically.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>© 2026 ACES INTELLIGENCE | AGENTS — Dedicated Sample 6: Pacific Cargo Line</span>
+        <a href="index.html" style="color:#A9BCE0; font-weight:600;">← Back to all 6 AI Employee samples</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/provider-engine.js"></script>
+  <script>
+    window.AcesAgents.initCompanyAgentDemo({
+  "companyName": "Pacific Cargo Line",
+  "initialApproved": 21,
+  "initialTrace": "Quoted 14 cross-border sea/air shipments across Singapore, Sydney, and Tokyo.",
+  "agents": [
+    {
+      "id": "marco",
+      "initials": "MC",
+      "name": "Marco",
+      "role": "AI Freight & Customs Quoter",
+      "desc": "Computes volumetric weight, HS code duties, and multi-currency CIF/DDP quotes fast.",
+      "tools": [
+        "Freight Rates",
+        "FX API",
+        "CRM"
+      ],
+      "active": true,
+      "completed": 71
+    },
+    {
+      "id": "sana",
+      "initials": "SN",
+      "name": "Sana",
+      "role": "AI Exception Monitor",
+      "desc": "Watches vessel schedules and customs holds to trigger proactive reroute plans.",
+      "tools": [
+        "AIS Tracking",
+        "Port API",
+        "Alerts"
+      ],
+      "active": true,
+      "completed": 58
+    },
+    {
+      "id": "gabe",
+      "initials": "GB",
+      "name": "Gabe",
+      "role": "AI Carrier Dispatch Agent",
+      "desc": "Matches container release slots with local trucking fleets and generates gate-in docs.",
+      "tools": [
+        "Trucking TMS",
+        "Docs",
+        "WhatsApp"
+      ],
+      "active": true,
+      "completed": 44
+    },
+    {
+      "id": "lia",
+      "initials": "LI",
+      "name": "Lia",
+      "role": "AI Consignee Notifier",
+      "desc": "Sends milestone advisories (ETD, customs cleared, out-for-delivery) in buyer's timezone.",
+      "tools": [
+        "Email",
+        "WhatsApp",
+        "Portal"
+      ],
+      "active": true,
+      "completed": 89
+    }
+  ],
+  "scenarios": [
+    {
+      "label": "Build CIF Singapore Quote",
+      "agentId": "marco",
+      "trigger": "Exporter inquiry: 'Need sea & air quote for 200 insulated crates (4.8 CBM, 920 kg) Manila \u2192 Singapore in SGD.'",
+      "traceSummary": "Pulled live LCL sea + air freight tariffs and converted totals to SGD.",
+      "tokens": 740,
+      "toolAction": "Issue formal quote #PCL-SG-904 in SGD & log follow-up",
+      "approveLabel": "Approve & Send Freight Quote \u2192",
+      "response": "Quotation #PCL-SG-904 \u2014 Manila (MNL) \u2192 Port of Singapore (SIN)\nCargo: 200 Insulated Crates \u00b7 4.8 CBM \u00b7 920 kg \u00b7 HS 3923.10\n\n\u2022 Option A (LCL Sea Freight \u00b7 CIF Singapore): SGD 1,180 \u2014 Transit: 5\u20137 days\n\u2022 Option B (Priority Air Freight \u00b7 CIF Changi): SGD 3,420 \u2014 Transit: 2 days\n\nIncludes export customs clearance, marine insurance, and Bill of Lading issuance. Next vessel cutoff: Thursday 4:00 PM."
+    },
+    {
+      "label": "Handle Port Delay Alert",
+      "agentId": "sana",
+      "trigger": "Vessel MV Pacific Star delayed 36 hours at Hong Kong transshipment\u2014affects 3 cold-chain buyers in Tokyo.",
+      "traceSummary": "Identified 3 impacted shipments, checked alternate feeder, and drafted buyer advisories.",
+      "tokens": 680,
+      "toolAction": "Notify 3 Tokyo consignees & update ETA on tracking portal",
+      "approveLabel": "Dispatch Proactive Advisories \u2192",
+      "response": "[PROACTIVE EXCEPTION ALERT \u2014 3 CONSIGNEES]\nVessel: MV Pacific Star \u00b7 Revised ETA Tokyo: Dec 6, 09:00 JST (+36 hrs)\n\nDraft Customer Advisory:\n\"Hello Kanto Hospitality Team \u2014 quick heads-up that MV Pacific Star encountered a 36-hour berth queue in Hong Kong. Your thermal-monitored container (#MSKU-44102) remains within target temperature and will now dock Tokyo Dec 6 at 09:00 JST. We have pre-booked priority customs release to keep your warehouse delivery on track.\""
+    },
+    {
+      "label": "Assign Local Trucking Dispatch",
+      "agentId": "gabe",
+      "trigger": "Container #OOLU-8821 cleared Manila South Harbor\u2014assign 40ft reefer truck for Makati warehouse drop.",
+      "traceSummary": "Matched available accredited carrier and generated Driver Gate-In pass.",
+      "tokens": 550,
+      "toolAction": "Confirm Truck Plate #NGA-4821 & WhatsApp driver delivery order",
+      "approveLabel": "Confirm Dispatch & Notify Driver \u2192",
+      "response": "Dispatch Confirmed \u2014 Container #OOLU-8821 (40ft Reefer)\n\u2022 Assigned Carrier: Luzon Cold Haulage \u00b7 Truck #NGA-4821 (Driver: Danilo R.)\n\u2022 Terminal Gate-In Window: Tomorrow 05:30 AM\n\u2022 Warehouse Drop-Off ETA: 08:15 AM (Makati Cold Hub Bay 3)\n\nDelivery Order PDF and e-Gate Pass queued for driver WhatsApp."
+    },
+    {
+      "label": "Send Customs Clearance Update",
+      "agentId": "lia",
+      "trigger": "Customs released Shipment #SG-5510 in Singapore; confirm delivery slot with warehouse manager.",
+      "traceSummary": "Sent Singapore-timezone delivery confirmation with signed packing list.",
+      "tokens": 510,
+      "toolAction": "Email consignee & attach cleared customs entry + POD link",
+      "approveLabel": "Send Clearance Confirmation \u2192",
+      "response": "Hi Wei Ming \u2014 great news! Shipment #SG-5510 (200 Cold-Chain Crates) has officially cleared Singapore Customs with zero inspection holds.\n\nLocal delivery to your Jurong warehouse is scheduled for tomorrow between 10:00 AM \u2013 12:00 PM SGT. Commercial invoice, packing list, and digital Proof-of-Delivery link are attached."
+    }
+  ]
+});
+  </script>
+</body>
+</html>
