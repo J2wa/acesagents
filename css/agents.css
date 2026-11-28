@@ -158,13 +158,22 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .aces-eco-bar__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #8EA4C8;
+  text-decoration: none;
   white-space: nowrap;
+  transition: color 0.16s ease;
+}
+
+a.aces-eco-bar__label:hover {
+  color: #FFFFFF;
 }
 
 .aces-eco-bar__tabs {
@@ -172,6 +181,14 @@ button, input, select, textarea { font-family: inherit; }
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
+}
+
+.aces-eco-bar__sep {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  margin: 0 2px;
+  flex-shrink: 0;
 }
 
 .aces-eco-tab {
@@ -192,6 +209,36 @@ button, input, select, textarea { font-family: inherit; }
 .aces-eco-tab:hover {
   background: rgba(255, 255, 255, 0.09);
   color: #FFFFFF;
+}
+
+.aces-eco-tab--home {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #F1F6FF;
+}
+
+.aces-eco-tab--home:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+}
+
+.aces-eco-tab__icon {
+  flex-shrink: 0;
+  color: #8CB6FF;
+}
+
+.aces-eco-tab__badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1.5px 5.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #D7E5FF;
+  line-height: 1.3;
 }
 
 .aces-eco-tab.is-current {
@@ -258,11 +305,11 @@ button, input, select, textarea { font-family: inherit; }
   font-weight: 700;
 }
 
-.site-nav__links a.nav-labs-link {
+.site-nav__links a.nav-home-link {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px 11px;
+  gap: 6px;
+  padding: 5px 12px;
   border-radius: 999px;
   border: 1px solid var(--ag-line-strong);
   background: var(--ag-bg);
@@ -273,7 +320,7 @@ button, input, select, textarea { font-family: inherit; }
   transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
-.site-nav__links a.nav-labs-link:hover {
+.site-nav__links a.nav-home-link:hover {
   background: var(--ag-blue-soft);
   border-color: var(--ag-blue);
 }
@@ -2126,7 +2173,7 @@ button, input, select, textarea { font-family: inherit; }
     font-size: 15.5px;
     border-bottom: 1px solid var(--ag-line);
   }
-  .site-nav__links a.nav-labs-link {
+  .site-nav__links a.nav-home-link {
     border-radius: 10px;
     justify-content: center;
     padding: 10px 12px;
@@ -2138,6 +2185,7 @@ button, input, select, textarea { font-family: inherit; }
 @media (max-width: 760px) {
   .aces-eco-bar__label { display: none; }
   .aces-eco-bar__inner { justify-content: center; }
+  .aces-eco-bar__tabs { justify-content: center; }
   .aces-eco-tab { padding: 4px 10px; font-size: 11px; }
 
   .provider-marquee__hint { display: none; }
