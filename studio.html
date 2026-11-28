@@ -3,31 +3,173 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meet the agents · ACES Intelligence</title>
-  <meta name="description" content="Try six interactive business agent demos. Choose a scenario, compare options, and see the result.">
-  <link rel="icon" href="/favicon.svg">
-  <link rel="stylesheet" href="/studio/studio.css">
-  <script defer src="/studio/scenarios.js"></script>
-  <script defer src="/studio/chat.js"></script>
+  <title>Interactive AI Agent Studio | ACES INTELLIGENCE | AGENTS</title>
+  <meta name="description" content="Try six guided AI employee scenario workflows—Booking Concierge, Lead &amp; Quote Assistant, Order Resolution Agent, Stock Reorder Assistant, Shift Coverage Agent, and Campaign Launch Assistant.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/agents.css">
+  <link rel="stylesheet" href="studio/studio.css">
+  <script src="assets/aces-logo.js" defer></script>
+  <script defer src="studio/scenarios.js"></script>
+  <script defer src="studio/chat.js"></script>
 </head>
 <body>
-  <header><div class="wrap bar"><a class="brand" href="/">ACES <i>Agents</i></a><a class="home" href="/">Studio home</a></div></header>
-  <main class="wrap">
-    <nav id="directory" aria-label="Choose an agent"></nav>
-    <section class="profile" aria-labelledby="headline">
-      <div class="portrait"><img id="portrait" alt=""></div>
-      <div class="workspace">
-        <p class="kicker">Interactive demo <span> / </span> Sample data</p>
-        <h1 id="headline"></h1><p id="intro"></p>
-        <div id="picker"><h2>Choose a scenario</h2><div id="scenarios"></div></div>
-        <section id="conversation" aria-label="Scenario conversation" hidden>
-          <div class="conversation-head"><h2 id="scene-title"></h2><button id="reset">Change scenario</button></div>
-          <div id="messages" role="log" aria-label="Chat messages" aria-live="polite" aria-relevant="additions"></div>
-          <div id="choices" aria-label="Your next move"></div>
-        </section>
-      </div>
-    </section>
-    <footer><span>Prepared conversations with fictional business records.</span><a id="inquiry" href="mailto:acesintelligenceph@gmail.com">Discuss a custom agent</a></footer>
-    <noscript>Enable JavaScript to choose a scenario and try the guided chat.</noscript>
+
+  <!-- Unified ACES Intelligence Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-lockup" href="index.html" aria-label="ACES INTELLIGENCE | AGENTS Home">
+        <span class="brand-lockup__logo">
+          <aces-logo size="52" wordmark="show" label="Aces Intelligence"></aces-logo>
+        </span>
+        <span class="brand-lockup__text">
+          <span class="brand-lockup__primary">ACES</span>
+          <span class="brand-lockup__secondary">INTELLIGENCE</span>
+        </span>
+        <span class="brand-lockup__divider" aria-hidden="true"></span>
+        <span class="brand-lockup__unit">AGENTS</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <ul class="site-nav__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="studio.html" style="color:var(--ag-blue);">Interactive Studio</a></li>
+          <li><a href="index.html#agent-samples">6 Agent Demos</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a class="nav-labs-link" href="https://acesintelligence.xyz" target="_blank" rel="noopener" title="Visit ACES Intelligence AI Labs">AI Labs</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm" href="index.html#contact">Request AI Agent</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="studio-main">
+    <div class="container">
+      <!-- Simple First-Visit 3-Step Workflow Guide -->
+      <section class="studio-guide" aria-label="How to try the interactive AI agent studio">
+        <div class="studio-guide__copy">
+          <h1>Interactive AI Agent Studio</h1>
+          <p>Pick an AI employee below, click any real-world scenario, and see how the agent checks business data before acting.</p>
+        </div>
+        <div class="studio-steps" aria-label="Demo progress">
+          <span class="studio-step is-done" id="guideStep1"><span class="studio-step__num">1</span>Choose AI Agent</span>
+          <span class="studio-step is-active" id="guideStep2"><span class="studio-step__num">2</span>Run Scenario Workflow</span>
+          <span class="studio-step" id="guideStep3"><span class="studio-step__num">3</span>Approve Outcome</span>
+        </div>
+      </section>
+
+      <!-- 6 AI Agents Selector -->
+      <nav id="directory" aria-label="Choose an AI agent"></nav>
+
+      <!-- Main Guided Workflow Card -->
+      <section class="studio-card" aria-labelledby="headline">
+        <aside class="studio-aside">
+          <div class="studio-mobile-head">
+            <img id="mobileFace" src="studio/portraits/mika-face.webp" alt="Mika, Booking Concierge" width="50" height="50">
+            <div>
+              <strong id="mobileName">Mika</strong>
+              <span id="mobileRole">Booking Concierge</span>
+            </div>
+          </div>
+
+          <div class="portrait">
+            <img id="portrait" src="studio/portraits/mika.webp" alt="Mika, Booking Concierge">
+          </div>
+
+          <div class="agent-blueprint">
+            <div class="agent-blueprint__meta">
+              <span class="agent-blueprint__role" id="agentRoleLabel">Mika · Booking Concierge</span>
+              <span class="agent-blueprint__aud" id="agentAudienceLabel">Built for: Salons, spas, and service shops</span>
+            </div>
+
+            <ol class="wf-list" id="agentWorkflowList" aria-label="Agent workflow steps"></ol>
+
+            <div class="agent-blueprint__actions">
+              <a class="btn btn--primary btn--sm" id="deployAgentLink" href="index.html#contact">Request Booking Concierge</a>
+              <a class="btn btn--secondary btn--sm" id="fullDemoLink" href="agent1.html">Open Full Booking Concierge Demo</a>
+            </div>
+          </div>
+        </aside>
+
+        <div class="workspace">
+          <p class="kicker">Guided Scenario Workflow · Sample Business Data</p>
+          <h2 class="studio-headline" id="headline">Find a time together.</h2>
+          <p id="intro"></p>
+
+          <div id="picker">
+            <div class="picker-head">
+              <h3>Choose a scenario workflow to run</h3>
+              <span class="picker-hint">Click any prompt below to test immediately</span>
+            </div>
+            <div id="scenarios"></div>
+          </div>
+
+          <section id="conversation" aria-label="Scenario workflow conversation" hidden>
+            <div class="conversation-head">
+              <h3 id="scene-title"></h3>
+              <button id="reset" type="button">Change scenario</button>
+            </div>
+            <div class="workflow-check-banner" id="workflowCheckBanner"></div>
+            <div id="messages" role="log" aria-label="Chat messages" aria-live="polite" aria-relevant="additions"></div>
+            <div id="sampleRecordBox" aria-live="polite"></div>
+            <div id="choices" aria-label="Your next move"></div>
+          </section>
+        </div>
+      </section>
+
+      <noscript><p style="margin-top:16px;">Enable JavaScript to choose a scenario and try the guided AI agent workflow.</p></noscript>
+    </div>
   </main>
-</body></html>
+
+  <!-- Unified ACES Intelligence Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand-lockup brand-lockup--dark" href="index.html" aria-label="ACES INTELLIGENCE | AGENTS">
+            <span class="brand-lockup__logo">
+              <aces-logo size="46" theme="dark" wordmark="show" animate="none" label="Aces Intelligence"></aces-logo>
+            </span>
+            <span class="brand-lockup__text">
+              <span class="brand-lockup__primary">ACES</span>
+              <span class="brand-lockup__secondary">INTELLIGENCE</span>
+            </span>
+            <span class="brand-lockup__divider" aria-hidden="true"></span>
+            <span class="brand-lockup__unit">AGENTS</span>
+          </a>
+          <p style="font-size:13.5px; color:#93A5C5; margin:12px 0 0; max-width:340px;">
+            Hire your AI employees · Aces Intelligence Powered
+          </p>
+        </div>
+
+        <ul class="footer-links">
+          <li><a href="studio.html#mika">1. Booking Concierge</a></li>
+          <li><a href="studio.html#idris">2. Lead &amp; Quote Assistant</a></li>
+          <li><a href="studio.html#jules">3. Order Resolution Agent</a></li>
+          <li><a href="studio.html#noor">4. Stock Reorder Assistant</a></li>
+          <li><a href="studio.html#rafa">5. Shift Coverage Agent</a></li>
+          <li><a href="studio.html#zora">6. Campaign Launch Assistant</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ACES INTELLIGENCE | AGENTS.</span>
+        <span>Prepared workflows use sample business records · <a href="index.html#contact" style="color:#A9BCE0; font-weight:600; text-decoration:underline;">Request a custom AI agent</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

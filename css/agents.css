@@ -1380,6 +1380,229 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 /* ==========================================================================
+   Mini Scenario Workflow Strip inside Landing Agent Cards
+   ========================================================================== */
+
+.card-workflow {
+  display: grid;
+  gap: 5px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: var(--ag-bg);
+  border: 1px solid var(--ag-line);
+  margin: 2px 0 4px;
+}
+
+.card-workflow__step {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ag-body);
+}
+
+.card-workflow__num {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ag-blue-soft);
+  border: 1px solid #C6D8FA;
+  color: var(--ag-blue);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-workflow__step strong {
+  color: var(--ag-ink);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   AI Agents Contact & Inquiry Section (Matches Business Website Pattern)
+   ========================================================================== */
+
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 0.86fr 1.14fr;
+  gap: clamp(28px, 4vw, 52px);
+  align-items: start;
+}
+
+.contact-copy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0 0 12px;
+  color: var(--ag-ink);
+}
+
+.contact-copy p {
+  margin: 0 0 22px;
+  color: var(--ag-body);
+  font-size: 16px;
+}
+
+.contact-points {
+  list-style: none;
+  margin: 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--ag-line);
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ag-body);
+}
+
+.contact-points strong {
+  color: var(--ag-ink);
+}
+
+.inquiry-card {
+  background: var(--ag-surface);
+  border: 1px solid var(--ag-line);
+  border-radius: var(--radius-xl);
+  padding: clamp(22px, 3.4vw, 34px);
+  box-shadow: var(--shadow-md);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field--full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ag-ink);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--ag-line-strong);
+  background: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  color: var(--ag-ink);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--ag-blue);
+  box-shadow: 0 0 0 3px rgba(47, 123, 255, 0.14);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 98px;
+}
+
+.form-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.form-tz-note {
+  font-size: 12.5px;
+  color: var(--ag-muted);
+}
+
+.inquiry-error {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--ag-red-soft);
+  border: 1px solid #F5C2C7;
+  color: var(--ag-red);
+  font-size: 13.5px;
+}
+
+.inquiry-error p {
+  margin: 0;
+}
+
+.inquiry-error a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.inquiry-confirmation {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.inquiry-confirmation.is-visible {
+  display: flex;
+}
+
+.inquiry-badge {
+  align-self: flex-start;
+  background: var(--ag-green-soft);
+  color: var(--ag-green);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.inquiry-summary {
+  background: var(--ag-bg);
+  border: 1px solid var(--ag-line);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.inquiry-summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--ag-line);
+  padding-bottom: 6px;
+}
+
+.inquiry-summary div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* ==========================================================================
    Responsive & Mobile Optimization (down to 320px)
    ========================================================================== */
 
@@ -1389,6 +1612,7 @@ button, input, select, textarea { font-family: inherit; }
   .samples-grid { grid-template-columns: 1fr 1fr; }
   .roster-grid { grid-template-columns: 1fr 1fr; }
   .sim-grid { grid-template-columns: 1fr; }
+  .contact-wrap { grid-template-columns: 1fr; }
 
   .agents-top-bar__inner { gap: 8px; padding: 8px 14px; }
   .agents-top-bar__brand { order: 1; }
@@ -1448,7 +1672,14 @@ button, input, select, textarea { font-family: inherit; }
   .roster-grid,
   .cap-grid,
   .custom-cmd-form,
+  .form-grid,
   .footer-links { grid-template-columns: 1fr; }
+
+  .form-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .form-foot .btn { width: 100%; }
 
   .kpi-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .kpi-card { padding: 13px 14px; }
