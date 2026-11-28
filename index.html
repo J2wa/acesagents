@@ -17,7 +17,19 @@
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- ACES Intelligence Ecosystem Bar -->
+  <div class="aces-eco-bar" role="region" aria-label="ACES Intelligence product switcher">
+    <div class="container aces-eco-bar__inner">
+      <span class="aces-eco-bar__label">ACES Intelligence Ecosystem</span>
+      <div class="aces-eco-bar__tabs">
+        <a class="aces-eco-tab" href="https://business.acesintelligence.xyz" target="_blank" rel="noopener" title="Booking systems, retail POS, payroll &amp; wholesale B2B">ACES Business</a>
+        <a class="aces-eco-tab is-current" href="index.html" aria-current="page"><span class="aces-eco-tab__dot" aria-hidden="true"></span>ACES Agents</a>
+        <a class="aces-eco-tab" href="https://acesintelligence.xyz" target="_blank" rel="noopener" title="Visit ACES Intelligence AI Labs">AI Labs</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified ACES Agents Header -->
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand-lockup" href="index.html" aria-label="ACES INTELLIGENCE | AGENTS Home">
@@ -43,7 +55,7 @@
       <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
         <ul class="site-nav__links">
           <li><a href="studio.html">Interactive Studio</a></li>
-          <li><a href="#agent-samples">6 AI Agents</a></li>
+          <li><a href="#agent-samples">Business Agents</a></li>
           <li><a href="#providers">AI Providers</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a class="nav-labs-link" href="https://acesintelligence.xyz" target="_blank" rel="noopener" title="Visit ACES Intelligence AI Labs">AI Labs</a></li>
@@ -55,20 +67,40 @@
   </header>
 
   <main>
-    <!-- Hero + Live Selectable AI / API Service Provider Dock -->
-    <section class="hero" id="providers" aria-labelledby="hero-heading">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
       <div class="container">
         <div class="hero__inner">
           <span class="eyebrow">Aces Intelligence Powered · Digital Workforce</span>
           <h1 id="hero-heading">Hire your AI employees—powered by your choice of AI provider.</h1>
           <p class="hero__sub">
-            Start in our guided Interactive Studio or open any of the 6 practical AI agents below to test real daily workflows: group bookings, instant quotes, order resolution, stock forecasting, overtime-safe shifts, and brand-safe promotions.
+            Start in our guided Interactive Studio or test any of our 6 dedicated Business Agents on real daily workflows: group bookings, instant quotes, order resolution, stock forecasting, overtime-safe shifts, and brand-safe promotions.
           </p>
           <div class="hero__actions">
             <a class="btn btn--primary btn--lg" href="studio.html">Open Interactive Studio</a>
-            <a class="btn btn--secondary btn--lg" href="#agent-samples">Browse All 6 AI Agents</a>
+            <a class="btn btn--secondary btn--lg" href="#agent-samples">Explore Business Agents</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- AI Providers Scrolling Logo Slide + Live Model Switcher -->
+    <section class="providers-band" id="providers" aria-labelledby="providers-heading">
+      <div class="container">
+        <div class="providers-band__head">
+          <div>
+            <span class="eyebrow">AI Providers · Model-Agnostic Architecture</span>
+            <h2 id="providers-heading">All major AI model providers, ready out of the box.</h2>
+            <p>Click any provider logo in the slide or select a model below—your choice carries automatically across every Business Agent demo.</p>
+          </div>
+          <div class="provider-marquee-controls">
+            <span class="provider-marquee__hint">Hover or click any logo to select</span>
+            <button type="button" class="provider-marquee__toggle" id="marqueeToggle" aria-pressed="false">Pause slide</button>
+          </div>
+        </div>
+
+        <!-- Infinite Scrolling Model Providers Logo Slide -->
+        <div class="provider-marquee" id="providerLogoMarquee" aria-label="Available AI model providers"></div>
 
         <!-- Live Selectable AI / API Service Provider Dock -->
         <div class="provider-dock" id="landingProviderDock" aria-label="Select AI and API service provider"></div>
@@ -79,8 +111,8 @@
     <section class="section" id="agent-samples" aria-labelledby="samples-heading">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">6 Practical AI Agent Demos · Ready to Test</span>
-          <h2 id="samples-heading">Try each AI agent on a real business workflow.</h2>
+          <span class="eyebrow">6 Practical Business Agents · Ready to Test</span>
+          <h2 id="samples-heading">Try each Business Agent on a real daily workflow.</h2>
           <p>Each demo follows a simple 3-step workflow—your chosen AI provider carries automatically into every page so you can test the request and approve the result.</p>
         </div>
 
@@ -234,6 +266,48 @@
       </div>
     </section>
 
+    <!-- Clear Companion Connection: ACES Intelligence for Business -->
+    <section class="business-bridge-section" aria-labelledby="business-bridge-heading">
+      <div class="container">
+        <div class="business-bridge-card">
+          <div>
+            <span class="business-bridge-card__eyebrow">ACES Intelligence for Business · Core Operational Software</span>
+            <h2 id="business-bridge-heading">Need the booking system, POS, or payroll behind your AI agents?</h2>
+            <p>
+              Pair your AI employees with custom operational software from ACES Business—built to connect your public website, reservations, counter sales, payroll, and B2B orders into one unified system.
+            </p>
+            <div class="business-bridge-actions">
+              <a class="btn btn--light btn--lg" href="https://business.acesintelligence.xyz" target="_blank" rel="noopener">Explore ACES Business</a>
+              <a class="btn btn--dark-outline btn--lg" href="#contact">Plan Agents + Business Stack</a>
+            </div>
+          </div>
+
+          <div class="business-bridge-list" aria-label="ACES Business operational solutions">
+            <a class="business-bridge-item" href="https://business.acesintelligence.xyz/sample2.html" target="_blank" rel="noopener">
+              <strong>Sports Booking System</strong>
+              <span>Courts &amp; split fees</span>
+            </a>
+            <a class="business-bridge-item" href="https://business.acesintelligence.xyz/sample3.html" target="_blank" rel="noopener">
+              <strong>Salon Booking System</strong>
+              <span>Stylist calendars</span>
+            </a>
+            <a class="business-bridge-item" href="https://business.acesintelligence.xyz/sample4.html" target="_blank" rel="noopener">
+              <strong>Retail POS &amp; Inventory</strong>
+              <span>Live stock &amp; checkout</span>
+            </a>
+            <a class="business-bridge-item" href="https://business.acesintelligence.xyz/sample5.html" target="_blank" rel="noopener">
+              <strong>Payroll System</strong>
+              <span>Shifts &amp; payslips</span>
+            </a>
+            <a class="business-bridge-item" href="https://business.acesintelligence.xyz/sample6.html" target="_blank" rel="noopener">
+              <strong>Wholesale &amp; B2B Website</strong>
+              <span>Bulk quotes &amp; catalogs</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Dedicated AI Agents Contact & Inquiry Form -->
     <section class="section" id="contact" aria-labelledby="contact-heading">
       <div class="container contact-wrap">
@@ -349,18 +423,32 @@
             <span class="brand-lockup__unit">AGENTS</span>
           </a>
           <p style="font-size:13.5px; color:#93A5C5; margin:12px 0 0; max-width:340px;">
-            Hire your AI employees · Aces Intelligence Powered
+            Hire your AI employees · Part of the ACES Intelligence product suite.
           </p>
         </div>
 
-        <ul class="footer-links">
-          <li><a href="agent1.html">1. Booking Concierge</a></li>
-          <li><a href="agent2.html">2. Lead &amp; Quote Assistant</a></li>
-          <li><a href="agent3.html">3. Order Resolution Agent</a></li>
-          <li><a href="agent4.html">4. Stock Reorder Assistant</a></li>
-          <li><a href="agent5.html">5. Shift Coverage Agent</a></li>
-          <li><a href="agent6.html">6. Campaign Launch Assistant</a></li>
-        </ul>
+        <div class="footer-cols">
+          <div>
+            <h3 class="footer-col-title">Business Agents</h3>
+            <ul class="footer-col-list footer-col-list--two">
+              <li><a href="agent1.html">1. Booking Concierge</a></li>
+              <li><a href="agent2.html">2. Lead &amp; Quote Assistant</a></li>
+              <li><a href="agent3.html">3. Order Resolution Agent</a></li>
+              <li><a href="agent4.html">4. Stock Reorder Assistant</a></li>
+              <li><a href="agent5.html">5. Shift Coverage Agent</a></li>
+              <li><a href="agent6.html">6. Campaign Launch Assistant</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-col-title">ACES Ecosystem</h3>
+            <ul class="footer-col-list">
+              <li><a href="studio.html">Interactive Studio</a></li>
+              <li><a href="#providers">AI Providers</a></li>
+              <li><a href="https://business.acesintelligence.xyz" target="_blank" rel="noopener">ACES Business Solutions</a></li>
+              <li><a href="https://acesintelligence.xyz" target="_blank" rel="noopener">ACES Intelligence AI Labs</a></li>
+            </ul>
+          </div>
+        </div>
       </div>
 
       <div class="footer-bottom">

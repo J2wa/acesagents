@@ -18,26 +18,67 @@
 </head>
 <body>
 
-  <div class="agents-top-bar">
-    <div class="agents-top-bar__inner">
-      <a class="agents-top-bar__brand" href="index.html">
-        <aces-logo size="30" theme="dark" wordmark="hide" animate="none" label="Aces Intelligence"></aces-logo>
-        <span>ACES AGENTS</span>
-        <span class="agents-top-bar__pill">Agent 2 of 6</span>
-      </a>
-      <nav class="agents-top-bar__nav" aria-label="Switch AI agent samples">
-        <a class="agents-top-bar__link" href="index.html">Home</a>
-        <a class="agents-top-bar__link" href="studio.html">Studio</a>
-        <a class="agents-top-bar__link" href="agent1.html">1. Booking Concierge</a>
-        <a class="agents-top-bar__link is-active" href="agent2.html">2. Lead &amp; Quote</a>
-        <a class="agents-top-bar__link" href="agent3.html">3. Order Resolution</a>
-        <a class="agents-top-bar__link" href="agent4.html">4. Stock Reorder</a>
-        <a class="agents-top-bar__link" href="agent5.html">5. Shift Coverage</a>
-        <a class="agents-top-bar__link" href="agent6.html">6. Campaign Launch</a>
-      </nav>
-      <a class="agents-top-bar__cta" href="index.html?agent=Lead%20%26%20Quote%20Assistant#contact">Request this AI agent</a>
+  <!-- ACES Intelligence Ecosystem Bar -->
+  <div class="aces-eco-bar" role="region" aria-label="ACES Intelligence product switcher">
+    <div class="container aces-eco-bar__inner">
+      <span class="aces-eco-bar__label">ACES Intelligence Ecosystem</span>
+      <div class="aces-eco-bar__tabs">
+        <a class="aces-eco-tab" href="https://business.acesintelligence.xyz" target="_blank" rel="noopener" title="Booking systems, retail POS, payroll &amp; wholesale B2B">ACES Business</a>
+        <a class="aces-eco-tab is-current" href="index.html" aria-current="page"><span class="aces-eco-tab__dot" aria-hidden="true"></span>ACES Agents</a>
+        <a class="aces-eco-tab" href="https://acesintelligence.xyz" target="_blank" rel="noopener" title="Visit ACES Intelligence AI Labs">AI Labs</a>
+      </div>
     </div>
   </div>
+
+  <!-- Unified ACES Agents Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-lockup" href="index.html" aria-label="ACES INTELLIGENCE | AGENTS Home">
+        <span class="brand-lockup__logo">
+          <aces-logo size="52" wordmark="show" label="Aces Intelligence"></aces-logo>
+        </span>
+        <span class="brand-lockup__text">
+          <span class="brand-lockup__primary">ACES</span>
+          <span class="brand-lockup__secondary">INTELLIGENCE</span>
+        </span>
+        <span class="brand-lockup__divider" aria-hidden="true"></span>
+        <span class="brand-lockup__unit">AGENTS</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <ul class="site-nav__links">
+          <li><a href="studio.html">Interactive Studio</a></li>
+          <li><a class="is-current" href="index.html#agent-samples">Business Agents</a></li>
+          <li><a href="index.html#providers">AI Providers</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a class="nav-labs-link" href="https://acesintelligence.xyz" target="_blank" rel="noopener" title="Visit ACES Intelligence AI Labs">AI Labs</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm" href="index.html?agent=Lead%20%26%20Quote%20Assistant#contact">Request AI Agent</a>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <!-- Business Agents Quick Switcher -->
+  <nav class="agent-subnav" aria-label="Switch Business Agent demo">
+    <div class="container agent-subnav__inner">
+      <span class="agent-subnav__label">Business Agents:</span>
+        <a class="agent-subnav__link" href="agent1.html">1. Booking Concierge</a>
+        <a class="agent-subnav__link is-active" href="agent2.html" aria-current="page">2. Lead &amp; Quote</a>
+        <a class="agent-subnav__link" href="agent3.html">3. Order Resolution</a>
+        <a class="agent-subnav__link" href="agent4.html">4. Stock Reorder</a>
+        <a class="agent-subnav__link" href="agent5.html">5. Shift Coverage</a>
+        <a class="agent-subnav__link" href="agent6.html">6. Campaign Launch</a>
+    </div>
+  </nav>
 
   <header class="company-header">
     <div class="container company-header__inner">
@@ -112,9 +153,51 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom" style="padding-top:0;">
-        <span>© 2026 ACES INTELLIGENCE | AGENTS — Agent 2: Lead &amp; Quote Assistant</span>
-        <a href="index.html" style="color:#A9BCE0; font-weight:600;">Back to all 6 AI agents</a>
+      <div class="footer-top">
+        <div>
+          <a class="brand-lockup brand-lockup--dark" href="index.html" aria-label="ACES INTELLIGENCE | AGENTS">
+            <span class="brand-lockup__logo">
+              <aces-logo size="46" theme="dark" wordmark="show" animate="none" label="Aces Intelligence"></aces-logo>
+            </span>
+            <span class="brand-lockup__text">
+              <span class="brand-lockup__primary">ACES</span>
+              <span class="brand-lockup__secondary">INTELLIGENCE</span>
+            </span>
+            <span class="brand-lockup__divider" aria-hidden="true"></span>
+            <span class="brand-lockup__unit">AGENTS</span>
+          </a>
+          <p style="font-size:13.5px; color:#93A5C5; margin:12px 0 0; max-width:340px;">
+            Hire your AI employees · Part of the ACES Intelligence product suite.
+          </p>
+        </div>
+
+        <div class="footer-cols">
+          <div>
+            <h3 class="footer-col-title">Business Agents</h3>
+            <ul class="footer-col-list footer-col-list--two">
+              <li><a href="agent1.html">1. Booking Concierge</a></li>
+              <li><a href="agent2.html">2. Lead &amp; Quote Assistant</a></li>
+              <li><a href="agent3.html">3. Order Resolution Agent</a></li>
+              <li><a href="agent4.html">4. Stock Reorder Assistant</a></li>
+              <li><a href="agent5.html">5. Shift Coverage Agent</a></li>
+              <li><a href="agent6.html">6. Campaign Launch Assistant</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-col-title">ACES Ecosystem</h3>
+            <ul class="footer-col-list">
+              <li><a href="studio.html">Interactive Studio</a></li>
+              <li><a href="index.html#providers">AI Providers</a></li>
+              <li><a href="https://business.acesintelligence.xyz" target="_blank" rel="noopener">ACES Business Solutions</a></li>
+              <li><a href="https://acesintelligence.xyz" target="_blank" rel="noopener">ACES Intelligence AI Labs</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ACES INTELLIGENCE | AGENTS — Lead &amp; Quote Assistant</span>
+        <a href="index.html" style="color:#A9BCE0; font-weight:600;">Back to all Business Agents</a>
       </div>
     </div>
   </footer>
