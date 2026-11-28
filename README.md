@@ -1,15 +1,37 @@
 # ACES INTELLIGENCE | AGENTS
 
-**Hire your AI employees — Aces Intelligence Powered.**  
-Deploy target: `https://agents.acesintelligence.xyz` (Vercel)
+Dedicated web platform for **ACES INTELLIGENCE** AI employees, featuring selectable 2026 AI / API service providers and 6 dedicated interactive agent websites built for real daily operations.
 
-## Features
+## 6 Interactive AI Agent Websites
 
-- **Selectable AI / API Service Providers** persisted across every sample: OpenAI (`GPT-4.1`, `GPT-4o Mini`, `o3-mini`), Anthropic (`Claude Sonnet 4`, `Claude 3.5 Haiku`), Google Gemini (`Gemini 2.5 Pro`, `Gemini 2.5 Flash`), xAI Grok (`Grok-3`, `Grok-3 Mini`), DeepSeek / Groq (`DeepSeek-V3`, `Llama 3.3 70B`), and Custom / Self-Hosted API (`OpenRouter`, `Azure OpenAI`, `Private Ollama/vLLM`).
-- **6 Dedicated Company Websites**:
-  1. [`agent1.html`](agent1.html) — **Apex Growth Partners** (*AI Sales & Lead Generation Team*)
-  2. [`agent2.html`](agent2.html) — **Lumiere Wellness Clinics** (*AI Patient Reception & Support Desk*)
-  3. [`agent3.html`](agent3.html) — **Meridian Realty Group** (*AI Property Inquiry & Viewing Team*)
-  4. [`agent4.html`](agent4.html) — **Solace Home & Living** (*AI Order, Support & Inventory Team*)
-  5. [`agent5.html`](agent5.html) — **Northstar Engineering Co.** (*AI Finance, Billing & HR Back-Office*)
-  6. [`agent6.html`](agent6.html) — **Pacific Cargo Line** (*AI Logistics, Customs & Dispatch Team*)
+1. **Booking Concierge (`agent1.html`)** — *Salons, spas, and service shops*
+   - Prompt: *"My sister and I want haircuts after 4 on Saturday. Can we go at the same time?"*
+   - Checks two stylists' Saturday calendars, proposes matching side-by-side times, and books both appointments after confirmation.
+2. **Lead & Quote Assistant (`agent2.html`)** — *Cleaners, contractors, and event suppliers*
+   - Prompt: *"I need a move-out clean for a two-bedroom condo on Friday. Can you send me an estimate?"*
+   - Asks for missing scope details, calculates an itemized estimate from the company's rate card, and creates a CRM lead for follow-up.
+3. **Order Resolution Agent (`agent3.html`)** — *Online shops and retailers*
+   - Prompt: *"I ordered two lamps. One arrived broken, and the color I bought is sold out. What can you do?"*
+   - Checks the sample order, live SKU inventory, and 30-day Damaged-on-Arrival policy; presents eligible remedies and executes the customer's chosen resolution.
+4. **Stock Reorder Assistant (`agent4.html`)** — *Cafés, restaurants, and small retailers*
+   - Prompt: *"Will we have enough oat milk for the weekend if sales look like last Saturday?"*
+   - Compares stock on hand, recent weekend POS sales, and incoming supplier deliveries, flags the shortfall, and drafts a purchase order for manager approval.
+5. **Shift Coverage Agent (`agent5.html`)** — *Restaurants, stores, and service teams*
+   - Prompt: *"Our Saturday opener called in sick. Who can cover without going into overtime?"*
+   - Checks availability, opening-duty certifications, and weekly hours under the 40-hour overtime cap, ranks eligible replacements with reasons, and drafts a coverage request.
+6. **Campaign Launch Assistant (`agent6.html`)** — *Local businesses, franchises, and marketing teams*
+   - Prompt: *"Our salon has eight empty Tuesday slots. Build a promotion that stays within a 10% discount."*
+   - Uses open Tuesday slots and brand guardrails (blocking discounts over 10%) to draft a customer email and social post with a tracked booking link for owner approval.
+
+## Supported AI / API Service Providers (2026)
+
+- **OpenAI**: `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6-luna`, `gpt-5.5`
+- **Anthropic**: `claude-sonnet-5.5`, `claude-sonnet-5`, `claude-opus-4.6`, `claude-haiku-5.5`
+- **Google Gemini**: `gemini-4-argon`, `gemini-3.8-flash`, `gemini-3.5-flash-lite`
+- **xAI Grok**: `grok-4.7`, `grok-4.6-fast`
+- **DeepSeek**: `deepseek-v4-pro`, `deepseek-v4.1-flash`
+- **Custom / Private API**: OpenRouter, Azure AI Foundry (VPC), Amazon Bedrock, Self-Hosted vLLM / Ollama
+
+## Deployment
+
+Static site ready for zero-config Vercel deployment (`vercel.json` included).
