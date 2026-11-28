@@ -953,8 +953,9 @@ button, input, select, textarea { font-family: inherit; }
 
 .samples-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
+  align-items: stretch;
 }
 
 .agent-sample-card {
@@ -964,6 +965,7 @@ button, input, select, textarea { font-family: inherit; }
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  height: 100%;
   box-shadow: var(--shadow-sm);
   transition: transform 0.22s var(--ease), box-shadow 0.22s ease, border-color 0.22s ease;
 }
@@ -979,6 +981,7 @@ button, input, select, textarea { font-family: inherit; }
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--ag-navy);
+  flex-shrink: 0;
 }
 
 .agent-sample-card__media img {
@@ -1015,19 +1018,25 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .agent-sample-card__industry {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
+  line-height: 1.4;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   color: var(--ag-blue);
+  min-height: 31px;
+  display: flex;
+  align-items: flex-start;
 }
 
 .agent-sample-card h3 {
   font-family: var(--font-display);
-  font-size: 19px;
+  font-size: 18.5px;
   font-weight: 800;
   line-height: 1.25;
+  letter-spacing: -0.015em;
   margin: 0;
+  min-height: 24px;
 }
 
 .agent-sample-card p {
@@ -1054,8 +1063,8 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .agent-sample-card__foot {
-  padding-top: 12px;
-  margin-top: 4px;
+  padding-top: 14px;
+  margin-top: auto;
   border-top: 1px solid var(--ag-line);
   display: flex;
   align-items: center;
@@ -1545,21 +1554,24 @@ button, input, select, textarea { font-family: inherit; }
    ========================================================================== */
 
 .card-workflow {
-  display: grid;
-  gap: 5px;
-  padding: 10px 11px;
-  border-radius: 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 13px;
+  border-radius: 11px;
   background: var(--ag-bg);
   border: 1px solid var(--ag-line);
-  margin: 2px 0 4px;
+  margin: 2px 0 6px;
 }
 
 .card-workflow__step {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 8px;
   font-size: 12.5px;
-  line-height: 1.4;
+  line-height: 1.42;
   color: var(--ag-body);
 }
 
@@ -1567,6 +1579,7 @@ button, input, select, textarea { font-family: inherit; }
   flex-shrink: 0;
   width: 18px;
   height: 18px;
+  margin-top: 1px;
   border-radius: 50%;
   background: var(--ag-blue-soft);
   border: 1px solid #C6D8FA;
@@ -2183,6 +2196,8 @@ button, input, select, textarea { font-family: inherit; }
   .footer-cols,
   .footer-col-list--two,
   .footer-links { grid-template-columns: 1fr; }
+
+  .agent-sample-card__industry { min-height: 0; }
 
   .form-foot {
     flex-direction: column;
