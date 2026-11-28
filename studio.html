@@ -77,29 +77,42 @@
       <!-- Main Guided Workflow Card -->
       <section class="studio-card" aria-labelledby="headline">
         <aside class="studio-aside">
-          <div class="studio-mobile-head">
-            <img id="mobileFace" src="studio/portraits/mika-face.webp" alt="Mika, Booking Concierge" width="50" height="50">
-            <div>
-              <strong id="mobileName">Mika</strong>
-              <span id="mobileRole">Booking Concierge</span>
+          <div class="studio-aside__sticky">
+            <div class="actor-stage" id="actorStage" data-pose="idle" title="Click to preview next action pose" aria-label="Interactive AI agent visual preview">
+              <div class="actor-stage__glow" aria-hidden="true"></div>
+              <div class="actor-status" id="actorStatus" aria-live="polite">
+                <span class="actor-status__dot" aria-hidden="true"></span>
+                <span class="actor-status__text" id="actorStatusText">Ready · Appointment book open</span>
+              </div>
+
+              <div class="actor-parallax" id="actorParallax">
+                <div class="actor-rig" id="actorRig">
+                  <img class="actor-img is-active" id="actorIdle" src="studio/portraits/cutouts/mika-idle.webp" alt="Mika, Booking Concierge — attentive pose" width="660" height="880" decoding="async">
+                  <img class="actor-img" id="actorAction" src="studio/portraits/cutouts/mika-action.webp" alt="Mika, Booking Concierge — in action" width="660" height="880" decoding="async">
+                  <img class="actor-img" id="actorDone" src="studio/portraits/cutouts/mika-done.webp" alt="Mika, Booking Concierge — confirmed pose" width="660" height="880" decoding="async">
+                </div>
+              </div>
+              <div class="actor-stage__floor" aria-hidden="true"></div>
             </div>
-          </div>
 
-          <div class="portrait">
-            <img id="portrait" src="studio/portraits/mika.webp" alt="Mika, Booking Concierge">
-          </div>
-
-          <div class="agent-blueprint">
-            <div class="agent-blueprint__meta">
-              <span class="agent-blueprint__role" id="agentRoleLabel">Mika · Booking Concierge</span>
-              <span class="agent-blueprint__aud" id="agentAudienceLabel">Built for: Salons, spas, and service shops</span>
+            <div class="actor-controls" role="group" aria-label="Preview realistic agent actions">
+              <button type="button" class="pose-btn is-active" data-pose-target="idle" aria-pressed="true">Attentive</button>
+              <button type="button" class="pose-btn" data-pose-target="action" aria-pressed="false">In Action</button>
+              <button type="button" class="pose-btn" data-pose-target="done" aria-pressed="false">Confirmed</button>
             </div>
 
-            <ol class="wf-list" id="agentWorkflowList" aria-label="Agent workflow steps"></ol>
+            <div class="agent-blueprint">
+              <div class="agent-blueprint__meta">
+                <span class="agent-blueprint__role" id="agentRoleLabel">Mika · Booking Concierge</span>
+                <span class="agent-blueprint__aud" id="agentAudienceLabel">Built for: Salons, spas, and service shops</span>
+              </div>
 
-            <div class="agent-blueprint__actions">
-              <a class="btn btn--primary btn--sm" id="deployAgentLink" href="index.html#contact">Request Booking Concierge</a>
-              <a class="btn btn--secondary btn--sm" id="fullDemoLink" href="agent1.html">Open Full Booking Concierge Demo</a>
+              <ol class="wf-list" id="agentWorkflowList" aria-label="Agent workflow steps"></ol>
+
+              <div class="agent-blueprint__actions">
+                <a class="btn btn--primary btn--sm" id="deployAgentLink" href="index.html#contact">Request Booking Concierge</a>
+                <a class="btn btn--secondary btn--sm" id="fullDemoLink" href="agent1.html">Open Full Booking Concierge Demo</a>
+              </div>
             </div>
           </div>
         </aside>

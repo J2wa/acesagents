@@ -25,8 +25,21 @@
     });
   }
 
+  const actorStage = byId('actorStage');
+  const actorParallax = byId('actorParallax');
+  const actorStatusText = byId('actorStatusText');
+  const actorLayers = {
+    idle: byId('actorIdle'),
+    action: byId('actorAction'),
+    done: byId('actorDone')
+  };
+  const poseButtons = Array.from(document.querySelectorAll('.pose-btn[data-pose-target]'));
+  const POSE_ORDER = ['idle', 'action', 'done'];
+
   let current;
   let key;
+  let currentPose = 'idle';
+  let reactTimer = null;
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -50,6 +63,108 @@
     img.height = 38;
     return img;
   }
+
+  function triggerReaction() {
+    if (!actorStage) return;
+    actorStage.classList.remove('is-reacting');
+    void actorStage.offsetWidth;
+    actorStage.classList.add('is-reacting');
+    if (reactTimer) clearTimeout(reactTimer);
+    reactTimer = setTimeout(() => {
+      actorStage.classList.remove('is-reacting');
+    }, 540);
+  }
+
+  function setActorPose(pose, customCaption, withReaction) {
+    if (!POSE_ORDER.includes(pose)) pose = 'idle';
+    currentPose = pose;
+    if (actorStage) actorStage.dataset.pose = pose;
+
+    for (const p of POSE_ORDER) {
+      const img = actorLayers[p];
+      if (img) img.classList.toggle('is-active', p === pose);
+    }
+
+    poseButtons.forEach((btn) => {
+      const active = btn.dataset.poseTarget === pose;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    if (actorStatusText && current) {
+      const caption = customCaption || (current.poseCaptions && current.poseCaptions[pose]) || current.role;
+      actorStatusText.textContent = caption;
+    }
+
+    if (withReaction) triggerReaction();
+  }
+
+  // Interactive pose buttons (Attentive / In Action / Confirmed)
+  poseButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setActorPose(btn.dataset.poseTarget, null, true);
+    });
+  });
+
+  // Clicking directly on the realistic human previews the next live action pose
+  if (actorStage) {
+    actorStage.addEventListener('click', () => {
+      const nextIdx = (POSE_ORDER.indexOf(currentPose) + 1) % POSE_ORDER.length;
+      setActorPose(POSE_ORDER[nextIdx], null, true);
+    });
+  }
+
+  // Subtle damped cursor depth parallax on desktop (pauses at rest & honors prefers-reduced-motion)
+  (function initActorParallax() {
+    if (!actorParallax || !actorStage) return;
+    const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!finePointer || reducedMotion) return;
+
+    const card = actorStage.closest('.studio-card') || actorStage;
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
+    let rafId = null;
+
+    function tick() {
+      curX += (targetX - curX) * 0.085;
+      curY += (targetY - curY) * 0.085;
+      const tx = (curX * 6.5).toFixed(2);
+      const ty = (curY * 3.5).toFixed(2);
+      const ry = (curX * 1.8).toFixed(2);
+      const rx = (-curY * 1.1).toFixed(2);
+      actorParallax.style.transform =
+        'translate3d(' + tx + 'px, ' + ty + 'px, 0) rotateY(' + ry + 'deg) rotateX(' + rx + 'deg)';
+
+      if (Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function kick() {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      targetX = Math.max(-1, Math.min(1, nx));
+      targetY = Math.max(-1, Math.min(1, ny));
+      kick();
+    }, { passive: true });
+
+    card.addEventListener('pointerleave', () => {
+      targetX = 0;
+      targetY = 0;
+      kick();
+    });
+  })();
 
   function setGuideStep(stepNum) {
     // stepNum: 1 (pick scenario) | 2 (choose outcome) | 3 (completed)
@@ -121,8 +236,9 @@
     conversation.hidden = true;
     picker.hidden = false;
     setGuideStep(1);
+    setActorPose('idle', null, false);
     if (focus && byId('scenarios').firstElementChild) {
-      byId('scenarios').firstElementChild.focus();
+      byId('scenarios').firstElementChild.focus({ preventScroll: true });
     }
   }
 
@@ -139,6 +255,7 @@
     message('reply', scene.answer);
     renderSampleRecord(scene.sampleRecord, null);
     setGuideStep(2);
+    setActorPose('action', null, true);
 
     choices.replaceChildren();
     for (const [choice, outcome, doneRecord] of scene.options) {
@@ -147,15 +264,16 @@
         message('result', outcome);
         renderSampleRecord(scene.sampleRecord, doneRecord);
         setGuideStep(3);
+        setActorPose('done', null, true);
 
         const again = button('Try another scenario', 'again', () => showPicker(true));
         const deploy = element('a', 'Deploy ' + current.role, 'btn btn--primary btn--sm');
         deploy.href = 'index.html?agent=' + encodeURIComponent(current.role) + '#contact';
         choices.replaceChildren(again, deploy);
-        again.focus();
+        again.focus({ preventScroll: true });
       }));
     }
-    if (choices.firstElementChild) choices.firstElementChild.focus();
+    if (choices.firstElementChild) choices.firstElementChild.focus({ preventScroll: true });
   }
 
   function selectProfile() {
@@ -170,19 +288,19 @@
 
     document.title = current.name + ' · ' + current.role + ' | ACES INTELLIGENCE | AGENTS';
 
-    const portrait = byId('portrait');
-    if (portrait) {
-      portrait.src = 'studio/portraits/' + key + '.webp';
-      portrait.alt = current.name + ', ' + current.role;
+    // Update all 3 transparent cutout layers so pose transitions are instant & flicker-free
+    if (actorLayers.idle) {
+      actorLayers.idle.src = 'studio/portraits/cutouts/' + key + '-idle.webp';
+      actorLayers.idle.alt = current.name + ', ' + current.role + ' — attentive pose';
     }
-
-    const mobFace = byId('mobileFace');
-    if (mobFace) {
-      mobFace.src = 'studio/portraits/' + key + '-face.webp';
-      mobFace.alt = current.name + ', ' + current.role;
+    if (actorLayers.action) {
+      actorLayers.action.src = 'studio/portraits/cutouts/' + key + '-action.webp';
+      actorLayers.action.alt = current.name + ', ' + current.role + ' — in action';
     }
-    if (byId('mobileName')) byId('mobileName').textContent = current.name;
-    if (byId('mobileRole')) byId('mobileRole').textContent = current.role + ' · ' + current.audience;
+    if (actorLayers.done) {
+      actorLayers.done.src = 'studio/portraits/cutouts/' + key + '-done.webp';
+      actorLayers.done.alt = current.name + ', ' + current.role + ' — confirmed pose';
+    }
 
     if (byId('agentRoleLabel')) byId('agentRoleLabel').textContent = current.name + ' · ' + current.role;
     if (byId('agentAudienceLabel')) byId('agentAudienceLabel').textContent = 'Built for: ' + current.audience;
@@ -236,3 +354,4 @@
   window.addEventListener('hashchange', selectProfile);
   selectProfile();
 })();
+

@@ -185,12 +185,12 @@
   background: var(--ag-surface);
   border: 1px solid var(--ag-line);
   border-radius: var(--radius-xl);
-  overflow: hidden;
+  overflow: clip;
   box-shadow: var(--shadow-md);
   align-items: stretch;
 }
 
-/* Left Column: Agent Profile + 3-Step Workflow Blueprint */
+/* Left Column: Clear-Background Interactive Moving Human Stage + Blueprint */
 .studio-aside {
   background: var(--ag-bg);
   border-right: 1px solid var(--ag-line);
@@ -198,27 +198,292 @@
   flex-direction: column;
 }
 
-.portrait {
-  position: relative;
-  background: var(--ag-navy);
-  aspect-ratio: 4 / 4.2;
-  overflow: hidden;
+.studio-aside__sticky {
+  display: flex;
+  flex-direction: column;
 }
 
-.portrait img {
+@media (min-width: 1041px) {
+  .studio-aside__sticky {
+    position: sticky;
+    top: 84px;
+  }
+}
+
+.actor-stage {
+  position: relative;
+  height: 390px;
+  background:
+    radial-gradient(ellipse 84% 70% at 50% 42%, #EAF2FF 0%, #F7FAFF 58%, #FFFFFF 100%);
+  border-bottom: 1px solid var(--ag-line);
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  perspective: 900px;
+  isolation: isolate;
+}
+
+/* Soft ambient studio rim halo synced to workflow state */
+.actor-stage__glow {
+  position: absolute;
+  inset: 14% 12% 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(10, 53, 148, 0.13) 0%, rgba(10, 53, 148, 0.04) 48%, transparent 72%);
+  filter: blur(18px);
+  z-index: 0;
+  pointer-events: none;
+  transition: background 0.45s ease, transform 0.55s ease, opacity 0.45s ease;
+}
+
+.actor-stage[data-pose="action"] .actor-stage__glow {
+  background: radial-gradient(circle, rgba(29, 78, 216, 0.2) 0%, rgba(10, 53, 148, 0.06) 52%, transparent 74%);
+  animation: stageGlowPulse 2.6s ease-in-out infinite;
+}
+
+.actor-stage[data-pose="done"] .actor-stage__glow {
+  background: radial-gradient(circle, rgba(14, 122, 79, 0.2) 0%, rgba(14, 122, 79, 0.05) 52%, transparent 74%);
+}
+
+/* Soft contact shadow grounding the clear-background human figure */
+.actor-stage__floor {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -6px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(9, 19, 38, 0.14) 0%, rgba(9, 19, 38, 0.04) 50%, transparent 76%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Live Action Status Pill (top-left floating cleanly on clear backdrop) */
+.actor-status {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(10, 53, 148, 0.14);
+  box-shadow: 0 4px 12px rgba(9, 19, 38, 0.06);
+  pointer-events: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.actor-status__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ag-blue);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(10, 53, 148, 0.14);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.actor-stage[data-pose="action"] .actor-status {
+  border-color: rgba(29, 78, 216, 0.34);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.actor-stage[data-pose="action"] .actor-status__dot {
+  background: #1D4ED8;
+  animation: statusDotPulse 1.5s ease-in-out infinite;
+}
+
+.actor-stage[data-pose="done"] .actor-status {
+  border-color: rgba(14, 122, 79, 0.32);
+  background: rgba(246, 251, 248, 0.94);
+}
+
+.actor-stage[data-pose="done"] .actor-status__dot {
+  background: var(--ag-green);
+  box-shadow: 0 0 0 3px rgba(14, 122, 79, 0.16);
+}
+
+.actor-status__text {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ag-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Interactive Pointer Depth Parallax Container */
+.actor-parallax {
+  position: relative;
+  z-index: 2;
   width: 100%;
   height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: top center;
+  padding-top: 26px;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
-.studio-mobile-head {
-  display: none;
+/* Living Human Micro-Motion Rig (breathing + state cadence) */
+.actor-rig {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  animation: actorIdleBreathe 5.2s ease-in-out infinite;
+}
+
+.actor-stage[data-pose="action"] .actor-rig {
+  animation: actorActionCadence 3.4s ease-in-out infinite;
+}
+
+.actor-stage[data-pose="done"] .actor-rig {
+  animation: actorDoneSettle 4.6s ease-in-out infinite;
+}
+
+.actor-stage.is-reacting .actor-rig {
+  animation: actorAcknowledge 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Stacked Transparent RGBA Cutout Layers */
+.actor-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  opacity: 0;
+  transform: translate3d(0, 7px, 0) scale(0.985);
+  filter: drop-shadow(0 12px 18px rgba(9, 19, 38, 0.12));
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.actor-img.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Interactive Pose Switcher Bar */
+.actor-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px 14px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--ag-line);
+}
+
+.pose-btn {
+  appearance: none;
+  border: 1px solid var(--ag-line);
+  background: var(--ag-bg);
+  color: var(--ag-body);
+  border-radius: 9px;
+  padding: 7px 6px;
+  min-height: 36px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pose-btn:hover {
+  border-color: var(--ag-blue);
+  color: var(--ag-blue);
+  background: #FFFFFF;
+}
+
+.pose-btn.is-active {
+  background: var(--ag-navy);
+  border-color: var(--ag-navy);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(9, 19, 38, 0.16);
+}
+
+.pose-btn[data-pose-target="action"].is-active {
+  background: var(--ag-blue);
+  border-color: var(--ag-blue);
+}
+
+.pose-btn[data-pose-target="done"].is-active {
+  background: var(--ag-green);
+  border-color: var(--ag-green);
+}
+
+@keyframes actorIdleBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(-0.18deg);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0) scale(1.012) rotate(0.22deg);
+  }
+}
+
+@keyframes actorActionCadence {
+  0%, 100% {
+    transform: translate3d(0, -1px, 0) scale(1.016) rotate(-0.35deg);
+  }
+  50% {
+    transform: translate3d(1.5px, -4.5px, 0) scale(1.028) rotate(0.35deg);
+  }
+}
+
+@keyframes actorDoneSettle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.01) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0) scale(1.02) rotate(0.18deg);
+  }
+}
+
+@keyframes actorAcknowledge {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  38% {
+    transform: translate3d(0, -6px, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes stageGlowPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes statusDotPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(29, 78, 216, 0.06);
+  }
 }
 
 .agent-blueprint {
-  padding: 16px 18px 20px;
+  padding: 15px 18px 20px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -670,40 +935,25 @@
     border-bottom: 1px solid var(--ag-line);
   }
 
-  .portrait {
-    display: none;
+  .actor-stage {
+    height: 280px;
   }
 
-  .studio-mobile-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 18px;
-    background: var(--ag-navy);
-    color: #FFFFFF;
+  .actor-controls {
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+    border-bottom: 0;
+    background: transparent;
+    padding: 10px 14px 2px;
   }
 
-  .studio-mobile-head img {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #6EA8FF;
-    flex-shrink: 0;
+  .agent-blueprint {
+    padding: 10px 16px 16px;
   }
 
-  .studio-mobile-head strong {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 17px;
-    font-weight: 800;
-    line-height: 1.15;
-  }
-
-  .studio-mobile-head span {
-    display: block;
-    font-size: 12.5px;
-    color: #B4C8E8;
+  .agent-blueprint__actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -733,6 +983,34 @@
 
   .agent small {
     font-size: 10.5px;
+  }
+
+  .actor-stage {
+    height: 245px;
+  }
+
+  .actor-status {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    padding: 4px 9px;
+  }
+
+  .actor-status__text {
+    font-size: 10px;
+  }
+
+  .actor-controls {
+    padding: 10px 12px 2px;
+  }
+
+  .pose-btn {
+    font-size: 11.5px;
+    padding: 6px 4px;
+  }
+
+  .agent-blueprint__actions {
+    grid-template-columns: 1fr;
   }
 
   .workspace {
@@ -766,3 +1044,24 @@
     width: 100%;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .actor-rig,
+  .actor-stage[data-pose="action"] .actor-rig,
+  .actor-stage[data-pose="done"] .actor-rig,
+  .actor-stage.is-reacting .actor-rig,
+  .actor-stage[data-pose="action"] .actor-stage__glow,
+  .actor-stage[data-pose="action"] .actor-status__dot {
+    animation: none !important;
+  }
+
+  .actor-img {
+    transition: opacity 0.15s ease;
+    transform: none !important;
+  }
+
+  .actor-parallax {
+    transform: none !important;
+  }
+}
+

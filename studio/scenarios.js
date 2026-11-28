@@ -22,6 +22,11 @@ const agents = {
       'Check live stylist calendars',
       'Confirm & lock appointments'
     ],
+    poseCaptions: {
+      idle: 'Ready · Appointment book open',
+      action: 'Scanning stylist slots in appointment book',
+      done: 'Appointments confirmed & locked'
+    },
     scenarios: [
       scene(
         'Book two stylists together',
@@ -119,6 +124,11 @@ const agents = {
       'Calculate rate-card line items',
       'Send estimate & log CRM lead'
     ],
+    poseCaptions: {
+      idle: 'Ready · Rate card & estimate pad open',
+      action: 'Checking off itemized rate-card lines',
+      done: 'Estimate checked off & logged in CRM'
+    },
     scenarios: [
       scene(
         'Price a move-out clean',
@@ -217,6 +227,11 @@ const agents = {
       'Apply store return policy',
       'Prepare chosen remedy'
     ],
+    poseCaptions: {
+      idle: 'Ready · Standing by for order support',
+      action: 'Inspecting damaged parcel & live stock',
+      done: 'Order confirmation slip ready to ship'
+    },
     scenarios: [
       scene(
         'Replace a broken lamp',
@@ -314,6 +329,11 @@ const agents = {
       'Factor incoming deliveries',
       'Draft PO for manager approval'
     ],
+    poseCaptions: {
+      idle: 'Ready · Stock sheet & oat milk ready',
+      action: 'Weighing oat milk & tallying stock sheet',
+      done: 'Purchase order checked off & ready'
+    },
     scenarios: [
       scene(
         'Forecast weekend oat milk',
@@ -411,6 +431,11 @@ const agents = {
       'Filter overtime-safe options',
       'Draft shift coverage request'
     ],
+    poseCaptions: {
+      idle: 'Ready · Shift roster & hours open',
+      action: 'Checking watch & overtime-safe roster',
+      done: 'Zero-overtime shift coverage drafted'
+    },
     scenarios: [
       scene(
         'Cover Saturday’s opener',
@@ -509,6 +534,11 @@ const agents = {
       'Draft on-brand campaign copy',
       'Wait for owner launch approval'
     ],
+    poseCaptions: {
+      idle: 'Ready · Amber swatch & campaign card set',
+      action: 'Matching amber swatch to campaign card',
+      done: 'Tuesday Refresh draft ready to launch'
+    },
     scenarios: [
       scene(
         'Fill eight Tuesday slots',
