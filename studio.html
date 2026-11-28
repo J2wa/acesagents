@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meet the agents · ACES Intelligence</title>
+  <meta name="description" content="Try six interactive business agent demos. Choose a scenario, compare options, and see the result.">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/studio/studio.css">
+  <script defer src="/studio/scenarios.js"></script>
+  <script defer src="/studio/chat.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar"><a class="brand" href="/">ACES <i>Agents</i></a><a class="home" href="/">Studio home</a></div></header>
+  <main class="wrap">
+    <nav id="directory" aria-label="Choose an agent"></nav>
+    <section class="profile" aria-labelledby="headline">
+      <div class="portrait"><img id="portrait" alt=""></div>
+      <div class="workspace">
+        <p class="kicker">Interactive demo <span> / </span> Sample data</p>
+        <h1 id="headline"></h1><p id="intro"></p>
+        <div id="picker"><h2>Choose a scenario</h2><div id="scenarios"></div></div>
+        <section id="conversation" aria-label="Scenario conversation" hidden>
+          <div class="conversation-head"><h2 id="scene-title"></h2><button id="reset">Change scenario</button></div>
+          <div id="messages" role="log" aria-label="Chat messages" aria-live="polite" aria-relevant="additions"></div>
+          <div id="choices" aria-label="Your next move"></div>
+        </section>
+      </div>
+    </section>
+    <footer><span>Prepared conversations with fictional business records.</span><a id="inquiry" href="mailto:acesintelligenceph@gmail.com">Discuss a custom agent</a></footer>
+    <noscript>Enable JavaScript to choose a scenario and try the guided chat.</noscript>
+  </main>
+</body></html>
