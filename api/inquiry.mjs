@@ -1,4 +1,5 @@
-const recipient = 'acesintelligenceph@gmail.com';
+const recipient = process.env.INQUIRY_RECIPIENT_EMAIL?.trim() || 'partners@acesintelligence.xyz';
+const notificationCopyEmail = 'acesintelligenceph@gmail.com';
 const fieldLimits = {
   name: 120,
   business: 160,
@@ -76,6 +77,7 @@ export async function POST(request) {
       body: JSON.stringify({
         from,
         to: [recipient],
+        ...(recipient.toLowerCase() === notificationCopyEmail ? {} : { bcc: [notificationCopyEmail] }),
         reply_to: email,
         subject: `New ACES AI Agents inquiry — ${agentType || 'Custom AI Agent'}`,
         text: [
