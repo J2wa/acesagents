@@ -1,4 +1,4 @@
-const recipient = 'acesintelligenceph@gmail.com';
+const recipient = process.env.INQUIRY_RECIPIENT_EMAIL?.trim() || 'partners@acesintelligence.xyz';
 const fieldLimits = {
   name: 120,
   business: 160,
