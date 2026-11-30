@@ -40,11 +40,10 @@
 
   // Sync preferred provider dropdown with saved selection from the Provider Dock
   const PROVIDER_LABEL_MAP = {
-    openai: 'OpenAI (GPT-6.2 / GPT-5.5)',
-    anthropic: 'Anthropic (Claude 5.5 / 4.6)',
-    gemini: 'Google Gemini (Gemini 4 / 3.8 Flash)',
-    grok: 'xAI Grok (Grok 4.7)',
-    deepseek: 'DeepSeek (DeepSeek V4)',
+    openai: 'OpenAI · Flagship / Mini',
+    anthropic: 'Anthropic Claude · Sonnet / Opus',
+    gemini: 'Google Gemini · Pro / Flash',
+    deepseek: 'DeepSeek',
     custom: 'Custom / Private API (Azure / Bedrock / VPC)'
   };
 

@@ -36,7 +36,13 @@
   height: auto;
   aspect-ratio: 640 / 500;
 }
-.aces-eco-bar__brand, .aces-eco-bar .aces-eco-tab { line-height: 1.4; }
+.aces-eco-bar__brand, .aces-eco-bar .aces-eco-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding-block: 7px;
+  line-height: 1.4;
+}
 .aces-eco-bar .aces-eco-tab { font-family: var(--aces-ui-font); }
 .aces-navigation, .site-header :is(.site-nav, .site-nav__links, .public-nav) { gap: 4px; }
 .aces-navigation > a, .site-header .site-nav__links a,

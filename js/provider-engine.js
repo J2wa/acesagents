@@ -9,61 +9,48 @@
     openai: {
       id: 'openai',
       name: 'OpenAI',
-      tagline: 'GPT-6.2 & GPT-5.5',
+      tagline: 'Flagship & Mini',
       endpoint: 'api.openai.com/v1/responses',
       privacy: 'Zero data training (API tier)',
       models: [
-        { id: 'gpt-6.2-astra', label: 'GPT-6.2 Astra (Flagship Agent)', latencyMs: 620, costPer1k: '$4.40' },
-        { id: 'gpt-6.2-sol', label: 'GPT-6.2 Sol (Balanced Production)', latencyMs: 440, costPer1k: '$2.10' },
-        { id: 'gpt-6-luna', label: 'GPT-6 Luna (High-Volume Low Cost)', latencyMs: 280, costPer1k: '$0.75' },
-        { id: 'gpt-5.5', label: 'GPT-5.5 (Everyday Operations)', latencyMs: 390, costPer1k: '$1.40' }
+        { id: 'openai-flagship', label: 'OpenAI · Flagship', latencyMs: 560, costPer1k: '$3.50' },
+        { id: 'openai-mini', label: 'OpenAI · Mini (Fast)', latencyMs: 280, costPer1k: '$0.75' },
+        { id: 'openai-reasoning', label: 'OpenAI · Reasoning', latencyMs: 740, costPer1k: '$5.20' }
       ]
     },
     anthropic: {
       id: 'anthropic',
-      name: 'Anthropic',
-      tagline: 'Claude 5.5 & 4.6',
+      name: 'Anthropic Claude',
+      tagline: 'Sonnet & Opus',
       endpoint: 'api.anthropic.com/v1/messages',
       privacy: 'Enterprise zero-retention',
       models: [
-        { id: 'claude-sonnet-5.5', label: 'Claude Sonnet 5.5 (Flagship Agents)', latencyMs: 640, costPer1k: '$4.60' },
-        { id: 'claude-sonnet-5', label: 'Claude Sonnet 5 (Fast Workflows)', latencyMs: 490, costPer1k: '$2.80' },
-        { id: 'claude-opus-4.6', label: 'Claude Opus 4.6 (Deep Reasoning)', latencyMs: 920, costPer1k: '$8.50' },
-        { id: 'claude-haiku-5.5', label: 'Claude Haiku 5.5 (Instant Desk)', latencyMs: 260, costPer1k: '$0.90' }
+        { id: 'claude-sonnet', label: 'Claude · Sonnet', latencyMs: 520, costPer1k: '$3.00' },
+        { id: 'claude-opus', label: 'Claude · Opus', latencyMs: 880, costPer1k: '$7.50' },
+        { id: 'claude-haiku', label: 'Claude · Haiku (Fast)', latencyMs: 250, costPer1k: '$0.80' }
       ]
     },
     gemini: {
       id: 'gemini',
       name: 'Google Gemini',
-      tagline: 'Gemini 4 & 3.8',
+      tagline: 'Pro & Flash',
       endpoint: 'generativelanguage.googleapis.com/v1beta',
       privacy: 'Google Cloud VPC / SOC2',
       models: [
-        { id: 'gemini-4-argon', label: 'Gemini 4 Argon (Frontier Reasoning)', latencyMs: 660, costPer1k: '$3.80' },
-        { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash (Production Default)', latencyMs: 290, costPer1k: '$0.80' },
-        { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite (Ultra Low Cost)', latencyMs: 190, costPer1k: '$0.35' }
-      ]
-    },
-    grok: {
-      id: 'grok',
-      name: 'xAI Grok',
-      tagline: 'Grok 4.7 & 4.6',
-      endpoint: 'api.x.ai/v1/chat/completions',
-      privacy: 'Private API Key (BYOK)',
-      models: [
-        { id: 'grok-4.7', label: 'Grok 4.7 (Flagship Knowledge)', latencyMs: 590, costPer1k: '$4.10' },
-        { id: 'grok-4.6-fast', label: 'Grok 4.6 Fast (Low-Latency Desk)', latencyMs: 270, costPer1k: '$1.10' }
+        { id: 'gemini-pro', label: 'Gemini · Pro', latencyMs: 580, costPer1k: '$2.80' },
+        { id: 'gemini-flash', label: 'Gemini · Flash', latencyMs: 260, costPer1k: '$0.65' },
+        { id: 'gemini-flash-lite', label: 'Gemini · Flash-Lite', latencyMs: 190, costPer1k: '$0.30' }
       ]
     },
     deepseek: {
       id: 'deepseek',
       name: 'DeepSeek',
-      tagline: 'DeepSeek V4',
+      tagline: 'Chat & Reasoner',
       endpoint: 'api.deepseek.com/v1/chat/completions',
       privacy: 'Dedicated API cluster',
       models: [
-        { id: 'deepseek-v4-pro', label: 'DeepSeek V4 Pro (High-Efficiency)', latencyMs: 480, costPer1k: '$0.65' },
-        { id: 'deepseek-v4.1-flash', label: 'DeepSeek V4.1 Flash (Ultra Fast)', latencyMs: 240, costPer1k: '$0.28' }
+        { id: 'deepseek-chat', label: 'DeepSeek · Chat', latencyMs: 390, costPer1k: '$0.55' },
+        { id: 'deepseek-reasoner', label: 'DeepSeek · Reasoner', latencyMs: 540, costPer1k: '$0.95' }
       ]
     },
     custom: {
@@ -73,10 +60,10 @@
       endpoint: 'vpc.yourcompany.internal/v1/chat',
       privacy: '100% Private Cloud / On-Prem',
       models: [
-        { id: 'openrouter-auto', label: 'OpenRouter Multi-Model Router', latencyMs: 520, costPer1k: 'Dynamic' },
-        { id: 'azure-ai-foundry', label: 'Microsoft Azure AI Foundry (VPC)', latencyMs: 610, costPer1k: 'Enterprise' },
-        { id: 'aws-bedrock', label: 'Amazon Bedrock Private Endpoint', latencyMs: 630, costPer1k: 'Enterprise' },
-        { id: 'self-hosted-vllm', label: 'Self-Hosted vLLM / Ollama Cluster', latencyMs: 420, costPer1k: 'Fixed Infra' }
+        { id: 'openrouter-auto', label: 'OpenRouter · Multi-Model', latencyMs: 480, costPer1k: 'Dynamic' },
+        { id: 'azure-ai-foundry', label: 'Azure AI Foundry (VPC)', latencyMs: 590, costPer1k: 'Enterprise' },
+        { id: 'aws-bedrock', label: 'AWS Bedrock (Private)', latencyMs: 610, costPer1k: 'Enterprise' },
+        { id: 'self-hosted-vllm', label: 'Self-Hosted vLLM / Ollama', latencyMs: 410, costPer1k: 'Fixed Infra' }
       ]
     }
   };
@@ -85,10 +72,10 @@
 
   function loadSelection() {
     let providerId = 'openai';
-    let modelId = 'gpt-6.2-astra';
+    let modelId = 'openai-flagship';
     try {
-      const savedP = localStorage.getItem('aces_agents_provider_v2');
-      const savedM = localStorage.getItem('aces_agents_model_v2');
+      const savedP = localStorage.getItem('aces_agents_provider_v3');
+      const savedM = localStorage.getItem('aces_agents_model_v3');
       if (savedP && PROVIDERS[savedP]) {
         providerId = savedP;
         const p = PROVIDERS[savedP];
@@ -102,8 +89,8 @@
 
   function saveSelection(providerId, modelId) {
     try {
-      localStorage.setItem('aces_agents_provider_v2', providerId);
-      localStorage.setItem('aces_agents_model_v2', modelId);
+      localStorage.setItem('aces_agents_provider_v3', providerId);
+      localStorage.setItem('aces_agents_model_v3', modelId);
     } catch {
       /* ignore */
     }
@@ -128,9 +115,9 @@
     {
       key: 'openai',
       providerId: 'openai',
-      modelId: 'gpt-6.2-astra',
+      modelId: 'openai-flagship',
       name: 'OpenAI',
-      models: 'GPT-6.2 · GPT-5.5',
+      models: 'Flagship · Mini',
       svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M21.4 10.2a5.4 5.4 0 0 0-.46-4.43 5.47 5.47 0 0 0-5.88-2.62A5.4 5.4 0 0 0 11 1.3a5.47 5.47 0 0 0-5.22 3.79 5.4 5.4 0 0 0-3.61 2.62 5.47 5.47 0 0 0 .67 6.41 5.4 5.4 0 0 0 .46 4.43 5.47 5.47 0 0 0 5.88 2.62A5.4 5.4 0 0 0 13.24 23a5.47 5.47 0 0 0 5.22-3.79 5.4 5.4 0 0 0 3.61-2.62 5.47 5.47 0 0 0-.67-6.39Z" stroke="#0B1324" stroke-width="1.65" stroke-linejoin="round"/>
         <path d="M12 7.2v9.6M7.8 9.6l8.4 4.8M16.2 9.6l-8.4 4.8" stroke="#0B1324" stroke-width="1.5" stroke-linecap="round"/>
@@ -139,9 +126,9 @@
     {
       key: 'anthropic',
       providerId: 'anthropic',
-      modelId: 'claude-sonnet-5.5',
-      name: 'Anthropic',
-      models: 'Claude 5.5 · 4.6',
+      modelId: 'claude-sonnet',
+      name: 'Anthropic Claude',
+      models: 'Sonnet · Opus',
       svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M13.8 5h2.7L21 19h-2.8l-1-3.1h-4.6l-1 3.1H8.9L13.8 5Zm.2 8.5h2.4L15.2 9.3l-1.2 4.2Z" fill="#C96442"/>
         <path d="M8.5 5H5.8L10.3 19H13L8.5 5Z" fill="#18181B"/>
@@ -150,9 +137,9 @@
     {
       key: 'gemini',
       providerId: 'gemini',
-      modelId: 'gemini-4-argon',
+      modelId: 'gemini-pro',
       name: 'Google Gemini',
-      models: 'Gemini 4 · 3.8 Flash',
+      models: 'Pro · Flash',
       svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id="gemGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
@@ -165,23 +152,11 @@
       </svg>`
     },
     {
-      key: 'grok',
-      providerId: 'grok',
-      modelId: 'grok-4.7',
-      name: 'xAI Grok',
-      models: 'Grok 4.7 · 4.6 Fast',
-      svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M4 19L16.5 4h3.2L7.2 19H4Z" fill="#091326"/>
-        <path d="M15.8 11.4 20 19h-3.1l-3-5.4 1.9-2.2Z" fill="#091326"/>
-        <path d="M4.2 5h3.1l3.6 5.6-1.9 2.2L4.2 5Z" fill="#3B4A68"/>
-      </svg>`
-    },
-    {
       key: 'deepseek',
       providerId: 'deepseek',
-      modelId: 'deepseek-v4-pro',
+      modelId: 'deepseek-chat',
       name: 'DeepSeek',
-      models: 'DeepSeek V4 · Flash',
+      models: 'Chat · Reasoner',
       svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M3.5 13.8c1.2-4.6 5.4-7.8 10.3-7.8 3.2 0 5.5 1.3 6.7 3.2-1.8.2-3.2 1.2-3.8 2.8 1.4.4 2.5 1.1 3.3 2.2-1.5 2.7-4.5 4.3-8.1 4.3-4.6 0-7.7-1.9-8.4-4.7Z" fill="#3B5BDB"/>
         <circle cx="14.5" cy="11.2" r="1.3" fill="#FFFFFF"/>

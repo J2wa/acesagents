@@ -217,7 +217,7 @@ const agents = {
   jules: {
     name: 'Jules',
     role: 'Order Resolution Agent',
-    field: 'Order support',
+    field: 'Orders',
     audience: 'Online shops and retailers',
     page: 'agent3.html',
     headline: 'Make an order right.',

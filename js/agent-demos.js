@@ -74,6 +74,7 @@
             <h3>Saturday Stylist Calendars (Live)</h3>
             <span class="tag-blue">${step === 'booked' ? '2 Paired Appointments Confirmed' : 'Checking Maris & Rico after 4:00 PM'}</span>
           </div>
+          <div class="live-table-hint" aria-hidden="true"><span>← Swipe to view all columns →</span></div>
           <div class="live-table-wrap">
             <table class="live-table">
               <thead>
@@ -262,7 +263,8 @@ SMS confirmations and a 24-hour reminder have been scheduled automatically, and 
             <span class="tag-blue">${leads.length} Active CRM Lead${leads.length === 1 ? '' : 's'}</span>
           </div>
           <div class="dual-drafts">
-            <div class="live-table-wrap">
+            <div class="live-table-hint" aria-hidden="true"><span>← Swipe to view all columns →</span></div>
+          <div class="live-table-wrap">
               <table class="live-table">
                 <thead><tr><th>Rate Card Item</th><th>Rate</th></tr></thead>
                 <tbody>
@@ -273,7 +275,8 @@ SMS confirmations and a 24-hour reminder have been scheduled automatically, and 
                 </tbody>
               </table>
             </div>
-            <div class="live-table-wrap">
+            <div class="live-table-hint" aria-hidden="true"><span>← Swipe to view all columns →</span></div>
+          <div class="live-table-wrap">
               <table class="live-table">
                 <thead><tr><th>Lead #</th><th>Client &amp; Job</th><th>Estimate</th><th>Status</th></tr></thead>
                 <tbody>
@@ -437,7 +440,8 @@ SMS confirmations and a 24-hour reminder have been scheduled automatically, and 
               Paid: ₱4,900 (₱2,450 each) via Visa •••• 8821<br>
               Return Rule: No return shipping needed for broken ceramic items.
             </div>
-            <div class="live-table-wrap">
+            <div class="live-table-hint" aria-hidden="true"><span>← Swipe to view all columns →</span></div>
+          <div class="live-table-wrap">
               <table class="live-table">
                 <thead><tr><th>SKU</th><th>Colorway</th><th>Stock</th></tr></thead>
                 <tbody>
@@ -570,6 +574,7 @@ Because Terracotta is currently sold out, you can choose any of these instant op
             <h3>Barista Oat Milk 1L — Weekend Stock Projection</h3>
             ${balance < 0 ? `<span class="tag-no">Expected Shortfall: ${balance} Cartons</span>` : `<span class="tag-ok">Weekend Covered (+${balance} Buffer)</span>`}
           </div>
+          <div class="live-table-hint" aria-hidden="true"><span>← Swipe to view all columns →</span></div>
           <div class="live-table-wrap">
             <table class="live-table">
               <thead><tr><th>Metric</th><th>Cartons (1L)</th><th>Notes</th></tr></thead>
@@ -698,6 +703,7 @@ I drafted Purchase Order #PO-2026-884 for Pacific Dairy Supply (Oatside Barista 
             <h3>Team Availability &amp; Overtime Check (Sat 6:00 AM – 2:00 PM · 8h Shift)</h3>
             <span class="tag-blue">${step === 'sent' ? `Request Sent to ${escapeHtml(chosen.name)}` : '40-Hour Overtime Limit Enforced'}</span>
           </div>
+          <div class="live-table-hint" aria-hidden="true"><span>← Swipe to view all columns →</span></div>
           <div class="live-table-wrap">
             <table class="live-table">
               <thead><tr><th>Team Member</th><th>Weekly Hrs</th><th>Opening Duties</th><th>Sat AM</th><th>Agent Evaluation</th></tr></thead>
