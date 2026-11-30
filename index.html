@@ -477,12 +477,19 @@
                   <input id="inqTools" name="currentTools" type="text" class="form-input" placeholder="e.g. Google Sheets, HubSpot, ManyChat, None yet" maxlength="240">
                 </div>
                 <div class="form-field">
-                  <label for="inqBudget">Budget range (optional)</label>
+                  <label for="inqBudget">Budget or subscription plan (optional)</label>
                   <select id="inqBudget" name="budgetRange" class="form-select">
-                    <option value="">Select budget range</option>
-                    <option value="Starter (₱25k–₱60k / $500–$1,200)">Starter (₱25k–₱60k / $500–$1,200)</option>
-                    <option value="Growth (₱60k–₱150k / $1,200–$3,000)">Growth (₱60k–₱150k / $1,200–$3,000)</option>
-                    <option value="Custom / Multi-channel ($3,000+)">Custom / Multi-channel ($3,000+)</option>
+                    <option value="">Select setup budget or monthly plan</option>
+                    <optgroup label="One-Time Setup">
+                      <option value="Starter (₱14k–₱25k / $245–$450)">Starter (₱14k–₱25k / $245–$450)</option>
+                      <option value="Growth (₱35k–₱70k / $630–$1,250)">Growth (₱35k–₱70k / $630–$1,250)</option>
+                      <option value="Custom / Multi-channel (₱70k+ / $1,250+)">Custom / Multi-channel (₱70k+ / $1,250+)</option>
+                    </optgroup>
+                    <optgroup label="Monthly Subscription">
+                      <option value="Monthly — Starter (₱3.9k–₱6.9k / $69–$119 per mo)">Monthly — Starter (₱3.9k–₱6.9k / $69–$119 per mo)</option>
+                      <option value="Monthly — Growth (₱9.9k–₱17.5k / $175–$300 per mo)">Monthly — Growth (₱9.9k–₱17.5k / $175–$300 per mo)</option>
+                      <option value="Monthly — Multi-channel (₱19.9k+ / $350+ per mo)">Monthly — Multi-channel (₱19.9k+ / $350+ per mo)</option>
+                    </optgroup>
                     <option value="Not sure yet">Not sure yet</option>
                   </select>
                 </div>
