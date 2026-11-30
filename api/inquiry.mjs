@@ -7,6 +7,14 @@ const fieldLimits = {
   agentType: 160,
   provider: 160,
   channels: 160,
+  industry: 120,
+  requestedServices: 400,
+  facebookPage: 200,
+  instagramProfile: 200,
+  inquiryVolume: 80,
+  currentTools: 240,
+  budgetRange: 100,
+  additionalRequirements: 1500,
   workflow: 4000,
   timeZone: 100
 };
@@ -17,7 +25,7 @@ function errorResponse(error, status) {
   return Response.json({ error }, { status });
 }
 
-export async function POST(request) {
+export async function handleAgentInquiry(request, { env = process.env, send = fetch } = {}) {
   if (request.headers.get('sec-fetch-site') === 'cross-site') {
     return errorResponse('Please send your inquiry from the ACES Agents website.', 403);
   }
@@ -45,28 +53,68 @@ export async function POST(request) {
 
   const inquiry = {};
   for (const [field, limit] of Object.entries(fieldLimits)) {
-    const value = body[field] ?? '';
+    const rawVal = body[field];
+    const value = Array.isArray(rawVal) ? rawVal.filter((v) => typeof v === 'string').join(', ') : (rawVal ?? '');
     if (typeof value !== 'string' || value.trim().length > limit) {
       return errorResponse(invalid, 400);
     }
     inquiry[field] = value.trim();
   }
 
-  const { name, business, email, agentType, provider, channels, workflow, timeZone } = inquiry;
+  const {
+    name,
+    business,
+    email,
+    agentType,
+    provider,
+    channels,
+    industry,
+    requestedServices,
+    facebookPage,
+    instagramProfile,
+    inquiryVolume,
+    currentTools,
+    budgetRange,
+    additionalRequirements,
+    workflow,
+    timeZone
+  } = inquiry;
   if (!name || !business || !workflow || !/^[^\s<>@,;:]+@[^\s<>@,;:]+\.[^\s<>@,;:]+$/.test(email)) {
     return errorResponse(invalid, 400);
   }
 
-  const apiKey = process.env.RESEND_API_KEY?.trim() || process.env.connect_RESEND_API_KEY?.trim();
-  const domain = process.env.RESEND_EMAIL_DOMAIN?.trim() || process.env.connect_RESEND_EMAIL_DOMAIN?.trim();
-  const from = process.env.RESEND_FROM_EMAIL?.trim() || (domain && `ACES Intelligence Agents <inquiries@${domain}>`);
+  const targetRecipient = env.INQUIRY_RECIPIENT_EMAIL?.trim() || recipient;
+  const apiKey = env.RESEND_API_KEY?.trim() || env.connect_RESEND_API_KEY?.trim();
+  const domain = env.RESEND_EMAIL_DOMAIN?.trim() || env.connect_RESEND_EMAIL_DOMAIN?.trim();
+  const from = env.RESEND_FROM_EMAIL?.trim() || (domain && `ACES Intelligence Agents <inquiries@${domain}>`);
   if (!apiKey || !from) {
     console.error('AI agent inquiry email configuration is incomplete.');
     return errorResponse(unavailable, 503);
   }
 
+  const lines = [
+    `Name: ${name}`,
+    `Company / Business: ${business}`,
+    `Email: ${email}`,
+    `AI Agent Role: ${agentType || 'Not specified'}`,
+    `Preferred AI / API Provider: ${provider || 'Not specified'}`,
+    `Deployment Channels: ${channels || 'Not specified'}`
+  ];
+  if (industry) lines.push(`Industry: ${industry}`);
+  if (requestedServices) lines.push(`Requested Services: ${requestedServices}`);
+  if (facebookPage) lines.push(`Facebook Page: ${facebookPage}`);
+  if (instagramProfile) lines.push(`Instagram Profile: ${instagramProfile}`);
+  if (inquiryVolume) lines.push(`Monthly Inquiry Volume: ${inquiryVolume}`);
+  if (currentTools) lines.push(`Current CRM / Automation Tools: ${currentTools}`);
+  if (budgetRange) lines.push(`Budget Range: ${budgetRange}`);
+  lines.push(`Time zone: ${timeZone || 'Not specified'}`);
+  lines.push('', 'Workflow & Automation Goals', workflow);
+  if (additionalRequirements) {
+    lines.push('', 'Additional requirements', additionalRequirements);
+  }
+
   try {
-    const response = await fetch('https://api.resend.com/emails', {
+    const response = await send('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${apiKey}`,
@@ -76,22 +124,11 @@ export async function POST(request) {
       signal: AbortSignal.timeout(10_000),
       body: JSON.stringify({
         from,
-        to: [recipient],
-        ...(recipient.toLowerCase() === notificationCopyEmail ? {} : { bcc: [notificationCopyEmail] }),
+        to: [targetRecipient],
+        ...(targetRecipient.toLowerCase() === notificationCopyEmail ? {} : { bcc: [notificationCopyEmail] }),
         reply_to: email,
         subject: `New ACES AI Agents inquiry — ${agentType || 'Custom AI Agent'}`,
-        text: [
-          `Name: ${name}`,
-          `Company / Business: ${business}`,
-          `Email: ${email}`,
-          `AI Agent Role: ${agentType || 'Not specified'}`,
-          `Preferred AI / API Provider: ${provider || 'Not specified'}`,
-          `Deployment Channels: ${channels || 'Not specified'}`,
-          `Time zone: ${timeZone || 'Not specified'}`,
-          '',
-          'Workflow & Automation Goals',
-          workflow
-        ].join('\n')
+        text: lines.join('\n')
       })
     });
     if (!response.ok) {
@@ -108,4 +145,8 @@ export async function POST(request) {
     console.error('AI agent inquiry email request failed.');
     return errorResponse(unavailable, 502);
   }
+}
+
+export async function POST(request) {
+  return handleAgentInquiry(request);
 }

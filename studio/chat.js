@@ -277,7 +277,9 @@
   }
 
   function selectProfile() {
-    const id = location.hash.slice(1).toLowerCase();
+    const rawId = location.hash.slice(1).toLowerCase();
+    const aliases = { 'sales-specialist': 'camille', 'social-specialist': 'paolo' };
+    const id = aliases[rawId] || rawId;
     key = Object.hasOwn(agents, id) ? id : 'mika';
     current = agents[key];
 

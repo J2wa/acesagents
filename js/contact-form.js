@@ -1,6 +1,6 @@
 /* ==========================================================================
    ACES INTELLIGENCE | AGENTS — AI Agent Inquiry Contact Form Handler
-   Matches the Resend /api/inquiry flow on the business site, tailored for AI agents.
+   Progressive-disclosure automation fields, inline validation, idempotency.
    ========================================================================== */
 
 (function () {
@@ -27,16 +27,33 @@
 
   const agentSelect = document.getElementById('inqAgentType');
   const providerSelect = document.getElementById('inqProvider');
+  const extraBox = document.getElementById('agentAutomationFields');
+  const industryInput = document.getElementById('inqIndustry');
 
-  // Pre-fill AI agent selection if linked from studio.html or agent1..6 via ?agent=...
+  const isAutomationAgent = () => agentSelect && /sales & lead|social media & marketing/i.test(agentSelect.value);
+
+  function syncAutomationFields() {
+    if (!extraBox) return;
+    const show = isAutomationAgent();
+    extraBox.hidden = !show;
+    if (industryInput) industryInput.required = show;
+  }
+
+  // Pre-fill AI agent selection via ?agent=... or ?specialist=sales|social
   const params = new URLSearchParams(window.location.search);
-  const preselectAgent = params.get('agent');
+  const preselectAgent = params.get('agent') || params.get('specialist');
   if (preselectAgent && agentSelect) {
+    const q = preselectAgent.toLowerCase();
+    const alias = q === 'sales' || q === 'sales-specialist'
+      ? 'ai sales & lead generation specialist'
+      : (q === 'social' || q === 'social-specialist' ? 'ai social media & marketing specialist' : q);
     const match = Array.from(agentSelect.options).find((opt) =>
-      opt.value.toLowerCase().includes(preselectAgent.toLowerCase())
+      opt.value.toLowerCase().includes(alias)
     );
     if (match) agentSelect.value = match.value;
   }
+  syncAutomationFields();
+  if (agentSelect) agentSelect.addEventListener('change', syncAutomationFields);
 
   // Sync preferred provider dropdown with saved selection from the Provider Dock
   const PROVIDER_LABEL_MAP = {
@@ -50,7 +67,7 @@
   function syncProviderFromStorage() {
     if (!providerSelect) return;
     try {
-      const saved = localStorage.getItem('aces_agents_provider_v2');
+      const saved = localStorage.getItem('aces_agents_provider_v3') || localStorage.getItem('aces_agents_provider_v2');
       if (saved && PROVIDER_LABEL_MAP[saved]) {
         providerSelect.value = PROVIDER_LABEL_MAP[saved];
       }
@@ -60,7 +77,6 @@
   }
   syncProviderFromStorage();
 
-  // Keep synced when the user clicks provider buttons in the dock on the same page
   const dock = document.getElementById('landingProviderDock');
   if (dock) {
     dock.addEventListener('click', (ev) => {
@@ -75,6 +91,7 @@
   const errorMessage = document.getElementById('inquiryErrorMessage');
   let lastRequestBody;
   let submissionId;
+  let isSubmitting = false;
 
   function escapeHtml(str) {
     return String(str)
@@ -85,19 +102,89 @@
       .replace(/'/g, '&#39;');
   }
 
+  function clearFieldErrors() {
+    form.querySelectorAll('.field-error').forEach((el) => {
+      el.hidden = true;
+      el.textContent = '';
+    });
+  }
+
+  function setFieldError(name, msg) {
+    const el = form.querySelector(`[data-err-for="${name}"]`);
+    if (el) {
+      el.textContent = msg;
+      el.hidden = false;
+    }
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (sendButton.disabled) return;
+    if (isSubmitting || sendButton.disabled) return;
     if (errorBox) errorBox.hidden = true;
+    clearFieldErrors();
 
-    for (const field of form.querySelectorAll('[required]')) {
-      field.value = field.value.trim();
+    const nameEl = form.elements.namedItem('name');
+    const bizEl = form.elements.namedItem('business');
+    const emailEl = form.elements.namedItem('email');
+    const wfEl = form.elements.namedItem('workflow');
+
+    const name = (nameEl.value = nameEl.value.trim());
+    const business = (bizEl.value = bizEl.value.trim());
+    const email = (emailEl.value = emailEl.value.trim());
+    const workflow = (wfEl.value = wfEl.value.trim());
+    const agentType = agentSelect ? agentSelect.value : '';
+    const provider = providerSelect ? providerSelect.value : '';
+    const channels = form.elements.namedItem('channels') ? form.elements.namedItem('channels').value : '';
+
+    let firstInvalid = null;
+    if (!name) { setFieldError('name', 'Please enter your name.'); firstInvalid ||= nameEl; }
+    if (!business) { setFieldError('business', 'Please enter your company or business name.'); firstInvalid ||= bizEl; }
+    if (!email || !/^[^\s<>@,;:]+@[^\s<>@,;:]+\.[^\s<>@,;:]+$/.test(email)) {
+      setFieldError('email', 'Please enter a valid contact email address.');
+      firstInvalid ||= emailEl;
     }
-    if (!form.reportValidity()) return;
 
-    const fields = Object.fromEntries(new FormData(form));
-    const { name, business, email, agentType, provider, channels, workflow } = fields;
-    const body = JSON.stringify({ ...fields, timeZone: visitorTz });
+    const checkedServices = Array.from(form.querySelectorAll('input[name="requestedServices"]:checked')).map((i) => i.value);
+    let industry = '';
+    if (isAutomationAgent()) {
+      industry = (industryInput.value = industryInput.value.trim());
+      if (!industry) { setFieldError('industry', 'Please tell us your industry.'); firstInvalid ||= industryInput; }
+      if (!checkedServices.length) {
+        setFieldError('requestedServices', 'Select at least one automation service.');
+        firstInvalid ||= form.querySelector('input[name="requestedServices"]');
+      }
+    }
+    if (!workflow) { setFieldError('workflow', 'Please describe the daily workflow you want automated.'); firstInvalid ||= wfEl; }
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
+
+    const rawData = new FormData(form);
+    const payloadObj = {
+      name,
+      business,
+      email,
+      agentType,
+      provider,
+      channels,
+      workflow,
+      website: String(rawData.get('website') || ''),
+      timeZone: visitorTz
+    };
+    if (isAutomationAgent()) {
+      payloadObj.industry = industry;
+      payloadObj.requestedServices = checkedServices.join(', ');
+      payloadObj.facebookPage = String(rawData.get('facebookPage') || '').trim();
+      payloadObj.instagramProfile = String(rawData.get('instagramProfile') || '').trim();
+      payloadObj.inquiryVolume = String(rawData.get('inquiryVolume') || '').trim();
+      payloadObj.currentTools = String(rawData.get('currentTools') || '').trim();
+      payloadObj.budgetRange = String(rawData.get('budgetRange') || '').trim();
+      payloadObj.additionalRequirements = String(rawData.get('additionalRequirements') || '').trim();
+    }
+
+    const body = JSON.stringify(payloadObj);
     if (body !== lastRequestBody) {
       submissionId = typeof crypto.randomUUID === 'function'
         ? crypto.randomUUID()
@@ -108,6 +195,7 @@
       lastRequestBody = body;
     }
 
+    isSubmitting = true;
     sendButton.disabled = true;
     sendButton.textContent = 'Sending…';
     try {
@@ -119,7 +207,7 @@
         },
         body
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
       if (!response.ok || result.ok !== true) {
         errorMessage.textContent = result.error || 'We couldn’t send your AI agent inquiry. Please try again.';
         errorBox.hidden = false;
@@ -130,6 +218,7 @@
       errorBox.hidden = false;
       return;
     } finally {
+      isSubmitting = false;
       sendButton.disabled = false;
       sendButton.textContent = buttonLabel;
     }
@@ -139,10 +228,11 @@
       ['Email', email],
       ['AI Agent', agentType],
       ['AI Provider', provider],
-      ['Channels', channels],
-      ['Time zone', visitorTz],
-      ['Workflow notes', workflow]
+      ['Channels', channels]
     ];
+    if (payloadObj.industry) rows.push(['Industry', payloadObj.industry]);
+    if (payloadObj.requestedServices) rows.push(['Services', payloadObj.requestedServices]);
+    rows.push(['Time zone', visitorTz], ['Workflow notes', workflow]);
 
     summaryEl.innerHTML = rows
       .map(([k, v]) => `<div><span style="color:var(--ag-muted);">${escapeHtml(k)}</span><strong style="text-align:right;">${escapeHtml(v)}</strong></div>`)
@@ -156,7 +246,9 @@
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
       form.reset();
+      syncAutomationFields();
       syncProviderFromStorage();
+      clearFieldErrors();
       lastRequestBody = undefined;
       if (errorBox) errorBox.hidden = true;
       confirmation.classList.remove('is-visible');

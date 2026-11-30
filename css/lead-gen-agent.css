@@ -1,0 +1,491 @@
+/* ==========================================================================
+   ACES Agents — Lead Generation & Social Media Specialists (/lead-generation-agent)
+   ========================================================================== */
+
+.lga-main {
+  padding: clamp(28px, 4vw, 52px) 0 clamp(56px, 6vw, 88px);
+  background: linear-gradient(180deg, #EFF4FF 0%, var(--ag-bg) 32%, #FFFFFF 100%);
+}
+
+.lga-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 20px 40px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+.lga-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.2vw, 48px);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+  color: var(--ag-ink);
+  margin: 8px 0 12px;
+}
+
+.lga-hero p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ag-body);
+}
+
+.lga-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Specialist Switcher Cards */
+.lga-specialists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.lga-spec-card {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--ag-line);
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.lga-spec-card:hover {
+  border-color: #9BB8F8;
+  transform: translateY(-1px);
+}
+
+.lga-spec-card[aria-selected="true"] {
+  border-color: var(--ag-blue);
+  box-shadow: 0 12px 28px -18px rgba(21, 72, 237, 0.45);
+  background: #FAFDFE;
+}
+
+.lga-spec-avatar {
+  width: 74px;
+  height: 74px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid var(--ag-line);
+}
+
+.lga-spec-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ag-blue);
+  margin-bottom: 3px;
+}
+
+.lga-spec-card h2 {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0 0 4px;
+  color: var(--ag-ink);
+}
+
+.lga-spec-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ag-muted);
+}
+
+/* Main Interactive Shell: Chat + Compact Activity Panel */
+.lga-shell {
+  background: #FFFFFF;
+  border: 1px solid var(--ag-line);
+  border-radius: 22px;
+  box-shadow: 0 20px 44px -26px rgba(9, 19, 38, 0.22);
+  overflow: hidden;
+}
+
+.lga-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #091326;
+  color: #E2EBFA;
+}
+
+.lga-top-agent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lga-top-agent img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.lga-top-agent strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: #FFFFFF;
+}
+
+.lga-top-agent span {
+  font-size: 12px;
+  color: #B7C9E8;
+}
+
+.lga-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lga-bar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+.lga-bar-btn--primary {
+  background: var(--ag-blue);
+  border-color: var(--ag-blue);
+}
+
+.lga-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.85fr);
+  min-height: 480px;
+}
+
+.lga-chat-col {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.lga-scene-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lga-scene-head h3 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--ag-ink);
+}
+
+.lga-scene-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lga-scene-btn {
+  min-height: 38px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ag-line-strong);
+  background: var(--ag-bg);
+  color: var(--ag-ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.lga-scene-btn:hover {
+  border-color: var(--ag-blue);
+  background: #FFFFFF;
+}
+
+.lga-scene-btn.is-active {
+  background: var(--ag-blue);
+  border-color: var(--ag-blue);
+  color: #FFFFFF;
+}
+
+/* Conversation Feed */
+.lga-feed {
+  border: 1px solid var(--ag-line);
+  border-radius: 14px;
+  padding: 14px;
+  background: #FAFBFD;
+  display: grid;
+  gap: 10px;
+  min-height: 220px;
+  align-content: start;
+}
+
+.lga-msg {
+  padding: 10px 13px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  max-width: 92%;
+}
+
+.lga-msg--user {
+  background: #FFFFFF;
+  border: 1px solid var(--ag-line);
+  justify-self: end;
+  color: var(--ag-ink);
+}
+
+.lga-msg--agent {
+  background: #EAF0FF;
+  color: #0B1B4A;
+  justify-self: start;
+}
+
+.lga-msg--system {
+  background: #FFF8EB;
+  border: 1px solid #F3D19C;
+  color: #7C4A0A;
+  max-width: 100%;
+}
+
+.lga-msg small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ag-muted);
+  margin-bottom: 3px;
+}
+
+/* 7-day calendar inline card inside chat */
+.lga-cal-table-wrap {
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
+.lga-cal-table {
+  width: 100%;
+  min-width: 440px;
+  border-collapse: collapse;
+  font-size: 12px;
+  background: #FFFFFF;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.lga-cal-table th,
+.lga-cal-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--ag-line);
+  text-align: left;
+}
+
+.lga-cal-table th {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--ag-muted);
+  background: #F4F7FC;
+}
+
+/* Follow-up choice buttons */
+.lga-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lga-choice-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ag-blue);
+  background: #FFFFFF;
+  color: var(--ag-blue);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.lga-choice-btn:hover {
+  background: var(--ag-blue);
+  color: #FFFFFF;
+}
+
+/* Compact Activity Panel (Right on desktop, below on mobile) */
+.lga-activity-col {
+  border-left: 1px solid var(--ag-line);
+  background: #FAFBFD;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lga-act-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.lga-act-head h3 {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--ag-ink);
+}
+
+.lga-act-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--ag-line);
+}
+
+.lga-act-card h4 {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ag-muted);
+  margin: 0 0 8px;
+}
+
+.lga-kv {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.lga-kv-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  border-bottom: 1px solid #EEF2F8;
+  padding-bottom: 5px;
+}
+
+.lga-kv-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.lga-kv-row dt { color: var(--ag-muted); }
+.lga-kv-row dd { margin: 0; font-weight: 700; color: var(--ag-ink); text-align: right; }
+
+.lga-act-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ag-ink);
+  display: grid;
+  gap: 5px;
+}
+
+.lga-outcome-box {
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  background: #EAF7F1;
+  border: 1px solid #B7E4CE;
+  color: #0F5132;
+}
+
+.lga-outcome-box.is-handover {
+  background: #FFF8EB;
+  border-color: #F3D19C;
+  color: #7C4A0A;
+}
+
+.lga-outcome-box.is-neutral {
+  background: #EEF4FF;
+  border-color: #C7DAFD;
+  color: #102B6B;
+}
+
+/* Specialist Details / Workflow Links Band */
+.lga-bridge {
+  margin-top: 26px;
+  padding: 22px 24px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 1px solid var(--ag-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.lga-bridge h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  margin: 0 0 4px;
+  color: var(--ag-ink);
+}
+
+.lga-bridge p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ag-muted);
+  max-width: 58ch;
+}
+
+@media (max-width: 920px) {
+  .lga-hero,
+  .lga-specialists,
+  .lga-workbench {
+    grid-template-columns: 1fr;
+  }
+  .lga-activity-col {
+    border-left: 0;
+    border-top: 1px solid var(--ag-line);
+  }
+}
+
+@media (max-width: 600px) {
+  .lga-chat-col,
+  .lga-activity-col {
+    padding: 14px;
+  }
+  .lga-choice-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

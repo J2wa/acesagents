@@ -621,5 +621,152 @@ const agents = {
         ]
       )
     ]
+  },
+
+  camille: {
+    name: 'Camille',
+    role: 'AI Sales & Lead Generation Specialist',
+    field: 'Sales & Leads',
+    audience: 'Salons, real estate, cleaning, clinics, and service firms',
+    page: '/lead-generation-agent#sales-specialist',
+    headline: 'Qualify leads and book while buyers are ready.',
+    intro: 'Test Camille on Messenger or Instagram DMs. She answers pricing questions, collects budget and timing, logs simulated CRM records, and hands complex requests to your sales team.',
+    workflowSteps: [
+      'Identify intent & answer from offer menu',
+      'Collect budget, timing & contact consent',
+      'Log CRM lead, book slot, or hand over'
+    ],
+    poseCaptions: {
+      idle: 'Ready · Social inbox & CRM pipeline open',
+      action: 'Qualifying inquiry & checking live slots',
+      done: 'Qualified lead synced to CRM'
+    },
+    scenarios: [
+      scene(
+        'Condo buyer asking about pricing',
+        'Hi, how much are your 2-bedroom Makati condos?',
+        'Our 2BR Makati units start at ₱9.4M (bank financing available). What budget range are you targeting and when would you prefer a showroom viewing?',
+        'Shared approved 2BR starting range & asked 2 qualification questions',
+        {
+          title: 'Condo Lead Qualification (Sample)',
+          rows: [
+            ['Starting price', '₱9.4M (2BR Makati, 58–64 sqm)'],
+            ['Target budget', 'Awaiting reply'],
+            ['CRM status', 'Not created until qualified']
+          ],
+          pendingStatus: 'Choose buyer reply to see CRM action'
+        },
+        [
+          [
+            'Share ₱10M budget & Sunday viewing',
+            '₱10M matches our 2BR Corner Unit (₱9.85M). I created a simulated CRM lead and reserved a tentative Sunday 3:00 PM viewing.',
+            { status: 'CRM Lead Created · Qualified', detail: 'Budget ₱10M · Sunday 3:00 PM viewing offered (Simulated).' }
+          ],
+          [
+            'Ask for a sales rep (4-branch deal)',
+            'Assigned to Carla (Sales Lead) with full chat history and paused automated replies.',
+            { status: 'Handed Over · Bot Paused', detail: 'Ownership moved to Carla; no premature booking created.' }
+          ]
+        ]
+      ),
+      scene(
+        'Salon customer requesting Saturday consult',
+        'Is a facial consultation available this Saturday?',
+        'Yes—our HydraGlow Facial Consultation (₱1,500 · 45 min) has Saturday openings at 11:00 AM and 2:30 PM. Which time do you prefer?',
+        'Checked Saturday salon calendar & offered 2 open consultation slots',
+        {
+          title: 'Salon Consultation Booking (Sample)',
+          rows: [
+            ['Service', 'HydraGlow Facial Consultation (₱1,500)'],
+            ['Open Saturday slots', '11:00 AM · 2:30 PM'],
+            ['Booking status', 'Awaiting customer confirmation']
+          ],
+          pendingStatus: 'Pick a Saturday time or request a human'
+        },
+        [
+          [
+            'Confirm Saturday 2:30 PM',
+            'Booked Saturday at 2:30 PM in the simulated calendar and moved Bea Santos to Booked in CRM.',
+            { status: 'Booked · Sat 2:30 PM (Simulated)', detail: 'Lead + calendar entry synced; replay stays idempotent.' }
+          ],
+          [
+            'Ask for a stylist first',
+            'Assigned to the Salon Desk Lead and paused automated replies. Zero bookings counted.',
+            { status: 'Human Handover · 0 Bookings', detail: 'Sensitive-skin question passed cleanly to staff.' }
+          ]
+        ]
+      )
+    ]
+  },
+
+  paolo: {
+    name: 'Paolo',
+    role: 'AI Social Media & Marketing Specialist',
+    field: 'Social Media',
+    audience: 'Local businesses, clinics, retail, hospitality, and agencies',
+    page: '/lead-generation-agent#social-specialist',
+    headline: 'Turn comments, DMs, and content into bookings.',
+    intro: 'Try Paolo on Facebook comments, Instagram DMs, and weekly content calendars. He answers FAQs, flags warm leads, drafts 7-day schedules, and summarizes campaign performance.',
+    workflowSteps: [
+      'Match comment or DM to approved offers',
+      'Draft 7-day calendar & permitted follow-ups',
+      'Flag sales opportunities & report conversions'
+    ],
+    poseCaptions: {
+      idle: 'Ready · Social comments & content calendar open',
+      action: 'Matching comment-to-DM & drafting calendar',
+      done: 'Post scheduled & warm lead flagged'
+    },
+    scenarios: [
+      scene(
+        'Facebook comment asking “How much?”',
+        'Comment on Facial Promo post: "How much po?"',
+        'Public reply confirms rate card sent via DM. Permitted private DM shares HydraGlow Facial Consultation (₱1,500) and asks if Saturday works.',
+        'Matched comment to active offer catalog & avoided guessing unmatched promos',
+        {
+          title: 'FB Comment-to-DM Rule (Sample)',
+          rows: [
+            ['Matched offer', 'HydraGlow Facial Consultation (₱1,500)'],
+            ['Private follow-up', 'Permitted DM with rate card'],
+            ['Unmatched fallback', 'Escalate to human social desk']
+          ],
+          pendingStatus: 'Test matched DM reply or unmatched offer'
+        },
+        [
+          [
+            'Buyer replies in DM for Saturday',
+            'Flagged as a warm sales opportunity and created a simulated CRM lead linked to the thread.',
+            { status: 'Sales Opportunity Flagged', detail: 'Simulated CRM lead created from FB Comment-to-DM.' }
+          ],
+          [
+            'Unmatched expired bundle comment',
+            'Did not guess a price—routed to human social team for clarification with zero CRM lead created.',
+            { status: 'Escalated to Human · No Guess', detail: 'Unmatched offer cleanly handed off for clarification.' }
+          ]
+        ]
+      ),
+      scene(
+        'Draft weekly 7-day content calendar',
+        'Create a 7-day Facebook & Instagram calendar and summarize last week’s results.',
+        'Drafted 7 posts (Mon–Sun) with platform, format, caption, and CTA. Last week’s reels drove 9 bookings vs. 2 from static posts—recommend prioritizing short comment-to-DM reels.',
+        'Prepared 7-day draft calendar & reviewed sample campaign conversion rates',
+        {
+          title: 'Weekly Content Calendar (Sample)',
+          rows: [
+            ['Draft posts', '7 posts (Mon–Sun · IG & FB)'],
+            ['Scheduled vs Published', '0 Scheduled · 0 Published'],
+            ['Top recommendation', 'Focus Thu reel on GLOW comment-to-DM']
+          ],
+          pendingStatus: 'Approve a draft post to move it to Scheduled'
+        },
+        [
+          [
+            'Schedule Thursday GLOW Reel',
+            'Moved Thursday’s Facebook Reel from Draft to Scheduled (distinct from Published) and linked the GLOW comment trigger.',
+            { status: '1 Post Scheduled (Not Published)', detail: '6 drafts + 1 scheduled post ready for publishing.' }
+          ]
+        ]
+      )
+    ]
   }
 };
