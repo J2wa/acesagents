@@ -35,11 +35,12 @@
   <!-- ACES Intelligence Ecosystem Bar -->
   <div class="aces-eco-bar" role="region" aria-label="ACES Intelligence Ecosystem switcher">
     <div class="container aces-eco-bar__inner">
-      <a class="aces-eco-bar__brand" href="https://acesintelligence.xyz" target="_blank" rel="noopener" title="ACES Intelligence" aria-label="ACES Intelligence main website">ACES Intelligence</a>
+      <a class="aces-eco-bar__brand" href="https://acesintelligence.xyz" title="ACES Intelligence" aria-label="ACES Intelligence main website">ACES Intelligence</a>
       <div class="aces-eco-bar__tabs">
-        <a class="aces-eco-tab" href="https://business.acesintelligence.xyz" target="_blank" rel="noopener" title="ACES Business — Booking systems, retail POS, payroll &amp; wholesale B2B">ACES Business</a>
-        <a class="aces-eco-tab is-current" href="index.html" aria-current="page"><span class="aces-eco-tab__dot" aria-hidden="true"></span>ACES Agents</a>
-        <a class="aces-eco-tab" href="https://careers.acesintelligence.xyz" target="_blank" rel="noopener" title="ACES Careers — Open roles &amp; specialist careers">ACES Careers</a>
+        <a class="aces-eco-tab" href="https://business.acesintelligence.xyz" title="ACES Business — Booking systems, retail POS, payroll &amp; wholesale B2B">ACES Business</a>
+        <a class="aces-eco-tab is-current" href="/" aria-current="page"><span class="aces-eco-tab__dot" aria-hidden="true"></span>ACES Agents</a>
+        <a class="aces-eco-tab" href="https://careers.acesintelligence.xyz" title="ACES Careers — Open roles &amp; specialist careers">ACES Careers</a>
+        <a class="aces-eco-tab" href="https://news.acesintelligence.xyz" title="ACES News — Editorials, founder’s notes &amp; AI research">ACES News</a>
       </div>
     </div>
   </div>
@@ -47,7 +48,7 @@
   <!-- Unified ACES Agents Header -->
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="brand-lockup" href="index.html" aria-label="ACES INTELLIGENCE | AGENTS Home">
+      <a class="brand-lockup" href="/" aria-label="ACES INTELLIGENCE | AGENTS Home">
         <span class="brand-lockup__logo">
           <aces-logo size="52" wordmark="show" label="Aces Intelligence"></aces-logo>
         </span>
@@ -70,14 +71,15 @@
 
       <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
         <ul class="site-nav__links">
-          <li><a class="is-current" href="studio.html" aria-current="page">Interactive Studio</a></li>
-          <li><a href="index.html#agent-samples">Business Agents</a></li>
-          <li><a href="index.html#providers">AI Providers</a></li>
-          <li><a href="index.html#contact">Contact</a></li>
+          <li><a class="is-current" aria-current="page" href="/studio">Interactive Studio</a></li>
+          <li><a href="/#agent-samples">Business Agents</a></li>
+          <li><a href="/lead-generation-agent">Sales &amp; Social</a></li>
+          <li><a href="/#providers">AI Providers</a></li>
         </ul>
-        <a class="btn btn--primary btn--sm" href="index.html#contact">Request AI Agent</a>
+        <a class="btn btn--primary btn--sm" href="/#contact">Request AI Agent</a>
       </nav>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
   <main class="studio-main">
@@ -177,7 +179,7 @@
     <div class="container">
       <div class="footer-top">
         <div>
-          <a class="brand-lockup brand-lockup--dark" href="index.html" aria-label="ACES INTELLIGENCE | AGENTS">
+          <a class="brand-lockup brand-lockup--dark" href="/" aria-label="ACES INTELLIGENCE | AGENTS">
             <span class="brand-lockup__logo">
               <aces-logo size="46" theme="dark" wordmark="show" animate="none" label="Aces Intelligence"></aces-logo>
             </span>
@@ -191,18 +193,23 @@
           <p class="footer-tagline">
             Hire your AI employees · Part of the ACES Intelligence product suite.
           </p>
+          <p style="font-size:13px; color:#9FB4D8; margin:10px 0 0;">
+            Partnerships: <a href="mailto:partners@acesintelligence.xyz" style="color:#DCE8FF; text-decoration:underline; text-underline-offset:3px;">partners@acesintelligence.xyz</a>
+            &nbsp;·&nbsp;
+            General: <a href="mailto:hello@acesintelligence.xyz" style="color:#DCE8FF; text-decoration:underline; text-underline-offset:3px;">hello@acesintelligence.xyz</a>
+          </p>
         </div>
 
         <div class="footer-cols">
           <div>
             <h3 class="footer-col-title">Business Agents</h3>
             <ul class="footer-col-list footer-col-list--two">
-              <li><a href="studio.html#mika">1. Booking Concierge</a></li>
-              <li><a href="studio.html#idris">2. Lead &amp; Quote Assistant</a></li>
-              <li><a href="studio.html#jules">3. Order Resolution Agent</a></li>
-              <li><a href="studio.html#noor">4. Stock Reorder Assistant</a></li>
-              <li><a href="studio.html#rafa">5. Shift Coverage Agent</a></li>
-              <li><a href="studio.html#zora">6. Campaign Launch Assistant</a></li>
+              <li><a href="/studio#mika">1. Booking Concierge</a></li>
+              <li><a href="/studio#idris">2. Lead &amp; Quote Assistant</a></li>
+              <li><a href="/studio#jules">3. Order Resolution Agent</a></li>
+              <li><a href="/studio#noor">4. Stock Reorder Assistant</a></li>
+              <li><a href="/studio#rafa">5. Shift Coverage Agent</a></li>
+              <li><a href="/studio#zora">6. Campaign Launch Assistant</a></li>
               <li><a href="/lead-generation-agent#sales-specialist">7. AI Sales &amp; Lead Specialist</a></li>
               <li><a href="/lead-generation-agent#social-specialist">8. AI Social Media Specialist</a></li>
             </ul>
@@ -210,19 +217,20 @@
           <div>
             <h3 class="footer-col-title">ACES Ecosystem</h3>
             <ul class="footer-col-list">
-              <li><a href="https://acesintelligence.xyz" target="_blank" rel="noopener">ACES Intelligence</a></li>
-              <li><a href="https://acesintelligence.xyz/ecosystem" target="_blank" rel="noopener">ACES Ecosystem</a></li>
-              <li><a href="https://business.acesintelligence.xyz" target="_blank" rel="noopener">ACES Business</a></li>
-              <li><a href="index.html">ACES Agents</a></li>
-              <li><a href="https://careers.acesintelligence.xyz" target="_blank" rel="noopener">ACES Careers</a></li>
+              <li><a href="https://acesintelligence.xyz">ACES Intelligence</a></li>
+              <li><a href="https://acesintelligence.xyz/ecosystem">ACES Ecosystem</a></li>
+              <li><a href="https://business.acesintelligence.xyz">ACES Business</a></li>
+              <li><a href="/">ACES Agents</a></li>
+              <li><a href="https://careers.acesintelligence.xyz">ACES Careers</a></li>
+              <li><a href="https://news.acesintelligence.xyz">ACES News</a></li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 ACES INTELLIGENCE | AGENTS.</span>
-        <span>Prepared workflows use sample business records · <a href="index.html#contact" style="color:#A9BCE0; font-weight:600; text-decoration:underline;">Request a custom AI agent</a></span>
+        <span>© 2026 ACES Intelligence. All rights reserved.</span>
+        <span>Philippines · Working globally · Interactive demos use fictional records.</span>
       </div>
     </div>
   </footer>

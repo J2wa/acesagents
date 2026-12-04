@@ -167,3 +167,19 @@
   .site-header :is(.brand-lockup__divider, .brand-divider) { display: none; }
   .site-header :is(.brand-lockup__unit, .brand-careers) { grid-column: 2; }
 }
+
+@media (max-width: 720px) {
+  .aces-eco-bar__inner {
+    flex-wrap: nowrap;
+    gap: 10px;
+    min-height: 40px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .aces-eco-bar__inner::-webkit-scrollbar { display: none; }
+  .aces-eco-bar__tabs {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+}
