@@ -140,6 +140,52 @@ export async function handleAgentInquiry(request, { env = process.env, send = fe
       console.error('Resend did not return an inquiry email ID.');
       return errorResponse(unavailable, 502);
     }
+
+    const leadsUrl = env.ACES_LEADS_WEBHOOK_URL?.trim();
+    const leadsSecret = env.ACES_INBOUND_LEAD_SECRET?.trim();
+    if (leadsUrl && leadsSecret) {
+      try {
+        const crmRes = await send(leadsUrl, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${leadsSecret}`,
+            'Content-Type': 'application/json',
+            'Idempotency-Key': `agents-inquiry/${submissionId}`
+          },
+          signal: AbortSignal.timeout(6000),
+          body: JSON.stringify({
+            submissionId,
+            sourceSite: 'agents.acesintelligence.xyz',
+            sourcePage: '/',
+            name,
+            email,
+            companyName: business,
+            industry,
+            region: timeZone,
+            serviceFocus: agentType || requestedServices || 'Custom AI Agent',
+            serviceLine: 'ai_agents',
+            budgetRange,
+            facebookUrl: facebookPage,
+            instagramUrl: instagramProfile,
+            message: [workflow, additionalRequirements].filter(Boolean).join('\n\n'),
+            metadata: {
+              provider,
+              channels,
+              requestedServices,
+              inquiryVolume,
+              currentTools,
+              timeZone
+            }
+          })
+        });
+        if (!crmRes.ok) {
+          console.warn('ACES Leads sync rejected agent inquiry.', { status: crmRes.status });
+        }
+      } catch {
+        console.warn('ACES Leads sync failed for agent inquiry.');
+      }
+    }
+
     return Response.json({ ok: true });
   } catch {
     console.error('AI agent inquiry email request failed.');
