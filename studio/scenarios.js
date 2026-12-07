@@ -14,7 +14,7 @@ const agents = {
     role: 'Booking Concierge',
     field: 'Bookings',
     audience: 'Salons, spas, and service shops',
-    page: 'agent1.html',
+    page: '/agent1',
     headline: 'Find a time together.',
     intro: 'Give Mika a scheduling puzzle. She checks two stylists’ calendars, protects existing bookings, and books only after confirmation.',
     workflowSteps: [
@@ -116,7 +116,7 @@ const agents = {
     role: 'Lead & Quote Assistant',
     field: 'Estimates',
     audience: 'Cleaners, contractors, and event suppliers',
-    page: 'agent2.html',
+    page: '/agent2',
     headline: 'Put a price on the request.',
     intro: 'Let Idris gather missing scope details, calculate an itemized estimate from your rate card, and create a ready-to-follow-up CRM lead.',
     workflowSteps: [
@@ -219,7 +219,7 @@ const agents = {
     role: 'Order Resolution Agent',
     field: 'Orders',
     audience: 'Online shops and retailers',
-    page: 'agent3.html',
+    page: '/agent3',
     headline: 'Make an order right.',
     intro: 'Bring Jules a damaged order, address change, or late return. They check live inventory and store policy, then prepare the customer’s chosen remedy.',
     workflowSteps: [
@@ -321,7 +321,7 @@ const agents = {
     role: 'Stock Reorder Assistant',
     field: 'Inventory',
     audience: 'Cafés, restaurants, and small retailers',
-    page: 'agent4.html',
+    page: '/agent4',
     headline: 'Order what the weekend needs.',
     intro: 'Ask Noor to compare shelf stock, recent sales pace, incoming deliveries, and supplier minimums before drafting a purchase order for manager approval.',
     workflowSteps: [
@@ -423,7 +423,7 @@ const agents = {
     role: 'Shift Coverage Agent',
     field: 'Staffing',
     audience: 'Restaurants, stores, and service teams',
-    page: 'agent5.html',
+    page: '/agent5',
     headline: 'Find someone who can open.',
     intro: 'Give Rafa a last-minute shift call-out or swap. He checks opening permissions, availability, and the 40-hour overtime cap before drafting coverage requests.',
     workflowSteps: [
@@ -526,7 +526,7 @@ const agents = {
     role: 'Campaign Launch Assistant',
     field: 'Campaigns',
     audience: 'Local businesses, franchises, and marketing teams',
-    page: 'agent6.html',
+    page: '/agent6',
     headline: 'Give quiet hours a campaign.',
     intro: 'Set a goal for Zora. She turns your open calendar slots, audience, and discount limits into on-brand email, SMS, and social drafts ready for owner approval.',
     workflowSteps: [

@@ -268,7 +268,7 @@
 
         const again = button('Try another scenario', 'again', () => showPicker(true));
         const deploy = element('a', 'Deploy ' + current.role, 'btn btn--primary btn--sm');
-        deploy.href = 'index.html?agent=' + encodeURIComponent(current.role) + '#contact';
+        deploy.href = '/?agent=' + encodeURIComponent(current.role) + '#contact';
         choices.replaceChildren(again, deploy);
         again.focus({ preventScroll: true });
       }));
@@ -325,7 +325,7 @@
 
     const deployBtn = byId('deployAgentLink');
     if (deployBtn) {
-      deployBtn.href = 'index.html?agent=' + encodeURIComponent(current.role) + '#contact';
+      deployBtn.href = '/?agent=' + encodeURIComponent(current.role) + '#contact';
       deployBtn.textContent = 'Request ' + current.role;
     }
 
