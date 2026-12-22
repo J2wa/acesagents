@@ -83,6 +83,14 @@ export async function handleAgentInquiry(request, { env = process.env, send = fe
     return errorResponse(invalid, 400);
   }
 
+  if (env.VERCEL_ENV === 'preview' && env.ALLOW_PREVIEW_LIVE_DELIVERY !== '1') {
+    return Response.json({
+      ok: true, preview: true, synthetic: true, submissionId,
+      emailSent: false, leadsSynced: false,
+      message: 'Preview only. No email was sent and no lead was created.'
+    }, { headers: { 'Cache-Control': 'no-store' } });
+  }
+
   const targetRecipient = env.INQUIRY_RECIPIENT_EMAIL?.trim() || recipient;
   const apiKey = env.RESEND_API_KEY?.trim() || env.connect_RESEND_API_KEY?.trim();
   const domain = env.RESEND_EMAIL_DOMAIN?.trim() || env.connect_RESEND_EMAIL_DOMAIN?.trim();
