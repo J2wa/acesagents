@@ -89,7 +89,6 @@
   const buttonLabel = sendButton.textContent;
   const errorBox = document.getElementById('inquiryError');
   const errorMessage = document.getElementById('inquiryErrorMessage');
-  let lastRequestBody;
   let submissionId;
   let isSubmitting = false;
 
@@ -156,6 +155,11 @@
     }
     if (!workflow) { setFieldError('workflow', 'Please describe the daily workflow you want automated.'); firstInvalid ||= wfEl; }
 
+    const consent = form.elements.namedItem('consent');
+    if (!consent.checked) {
+      setFieldError('consent', 'Please agree before sending your inquiry.');
+      firstInvalid ||= consent;
+    }
     if (firstInvalid) {
       firstInvalid.focus();
       return;
@@ -163,6 +167,7 @@
 
     const rawData = new FormData(form);
     const payloadObj = {
+      consent: consent.checked,
       name,
       business,
       email,
@@ -185,14 +190,13 @@
     }
 
     const body = JSON.stringify(payloadObj);
-    if (body !== lastRequestBody) {
+    if (!submissionId) {
       submissionId = typeof crypto.randomUUID === 'function'
         ? crypto.randomUUID()
         : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
             const r = (Math.random() * 16) | 0;
             return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
           });
-      lastRequestBody = body;
     }
 
     isSubmitting = true;
@@ -208,7 +212,7 @@
         body
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || result.ok !== true) {
+      if (!response.ok || result.ok !== true || result.submissionId !== submissionId || !result.opportunityId) {
         errorMessage.textContent = result.error || 'We couldn’t send your AI agent inquiry. Please try again.';
         errorBox.hidden = false;
         return;
@@ -249,7 +253,7 @@
       syncAutomationFields();
       syncProviderFromStorage();
       clearFieldErrors();
-      lastRequestBody = undefined;
+      submissionId = undefined;
       if (errorBox) errorBox.hidden = true;
       confirmation.classList.remove('is-visible');
       form.style.display = '';

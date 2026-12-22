@@ -35,3 +35,9 @@ Dedicated web platform for **ACES INTELLIGENCE** AI employees, featuring selecta
 ## Deployment
 
 Static site ready for zero-config Vercel deployment (`vercel.json` included).
+
+## Inquiry delivery
+
+Only a consented form submission calls `/api/inquiry`. Configure server-side `ACES_LEADS_WEBHOOK_URL` and `ACES_INBOUND_LEAD_SECRET` to match ACES Leads. Leads owns the CRM write and Resend notification. A missing or mismatched receipt returns HTTP 503. Retry on the same page to keep the original submission ID.
+
+Run `node --test tests/*.test.mjs` to check consent and the receipt contract.

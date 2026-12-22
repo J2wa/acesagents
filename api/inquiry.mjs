@@ -1,5 +1,16 @@
-const recipient = process.env.INQUIRY_RECIPIENT_EMAIL?.trim() || 'partners@acesintelligence.xyz';
-const notificationCopyEmail = 'acesintelligenceph@gmail.com';
+const serviceCodes = new Map([
+  ['I need help choosing the right AI agent', 'ai-agents'],
+  ['AI Sales & Lead Generation Specialist', 'sales'],
+  ['AI Social Media & Marketing Specialist', 'social'],
+  ['Booking Concierge', 'booking'],
+  ['Lead & Quote Assistant', 'lead-quote'],
+  ['Order Resolution Agent', 'order-resolution'],
+  ['Stock Reorder Assistant', 'stock-reorder'],
+  ['Shift Coverage Agent', 'shift-coverage'],
+  ['Campaign Launch Assistant', 'campaign-launch'],
+  ['Multiple AI Employees (Team)', 'team'],
+  ['Custom AI Agent Workflow', 'custom'],
+]);
 const fieldLimits = {
   name: 120,
   business: 160,
@@ -49,7 +60,7 @@ export async function handleAgentInquiry(request, { env = process.env, send = fe
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return errorResponse(invalid, 400);
   }
-  if (body.website) return errorResponse(invalid, 400);
+  if (body.website || body.consent !== true) return errorResponse(invalid, 400);
 
   const inquiry = {};
   for (const [field, limit] of Object.entries(fieldLimits)) {
@@ -83,113 +94,51 @@ export async function handleAgentInquiry(request, { env = process.env, send = fe
     return errorResponse(invalid, 400);
   }
 
-  const targetRecipient = env.INQUIRY_RECIPIENT_EMAIL?.trim() || recipient;
-  const apiKey = env.RESEND_API_KEY?.trim() || env.connect_RESEND_API_KEY?.trim();
-  const domain = env.RESEND_EMAIL_DOMAIN?.trim() || env.connect_RESEND_EMAIL_DOMAIN?.trim();
-  const from = env.RESEND_FROM_EMAIL?.trim() || (domain && `ACES Intelligence Agents <inquiries@${domain}>`);
-  if (!apiKey || !from) {
-    console.error('AI agent inquiry email configuration is incomplete.');
-    return errorResponse(unavailable, 503);
-  }
-
-  const lines = [
-    `Name: ${name}`,
-    `Company / Business: ${business}`,
-    `Email: ${email}`,
-    `AI Agent Role: ${agentType || 'Not specified'}`,
-    `Preferred AI / API Provider: ${provider || 'Not specified'}`,
-    `Deployment Channels: ${channels || 'Not specified'}`
-  ];
-  if (industry) lines.push(`Industry: ${industry}`);
-  if (requestedServices) lines.push(`Requested Services: ${requestedServices}`);
-  if (facebookPage) lines.push(`Facebook Page: ${facebookPage}`);
-  if (instagramProfile) lines.push(`Instagram Profile: ${instagramProfile}`);
-  if (inquiryVolume) lines.push(`Monthly Inquiry Volume: ${inquiryVolume}`);
-  if (currentTools) lines.push(`Current CRM / Automation Tools: ${currentTools}`);
-  if (budgetRange) lines.push(`Budget Range: ${budgetRange}`);
-  lines.push(`Time zone: ${timeZone || 'Not specified'}`);
-  lines.push('', 'Workflow & Automation Goals', workflow);
-  if (additionalRequirements) {
-    lines.push('', 'Additional requirements', additionalRequirements);
-  }
-
+  const leadsUrl = env.ACES_LEADS_WEBHOOK_URL?.trim();
+  const secret = env.ACES_INBOUND_LEAD_SECRET?.trim();
+  if (!leadsUrl || !secret) return errorResponse(unavailable, 503);
+  const serviceCode = serviceCodes.get(agentType) || 'ai-agents';
   try {
-    const response = await send('https://api.resend.com/emails', {
+    const response = await send(leadsUrl, {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-        'Idempotency-Key': `agents-inquiry/${submissionId}`
+        Authorization: `Bearer ${secret}`, 'Content-Type': 'application/json',
+        'Idempotency-Key': `aces/${submissionId}`
       },
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.timeout(8000),
       body: JSON.stringify({
-        from,
-        to: [targetRecipient],
-        ...(targetRecipient.toLowerCase() === notificationCopyEmail ? {} : { bcc: [notificationCopyEmail] }),
-        reply_to: email,
-        subject: `New ACES AI Agents inquiry — ${agentType || 'Custom AI Agent'}`,
-        text: lines.join('\n')
+        submissionId, serviceCode, consent: true, notifyEmail: true,
+        sourceSite: 'agents.acesintelligence.xyz',
+        sourcePage: '/',
+        name,
+        email,
+        companyName: business,
+        industry,
+        region: timeZone,
+        serviceFocus: agentType || requestedServices || 'Custom AI Agent',
+        serviceLine: 'ai_agents',
+        budgetRange,
+        facebookUrl: facebookPage,
+        instagramUrl: instagramProfile,
+        message: [workflow, additionalRequirements].filter(Boolean).join('\n\n'),
+        metadata: {
+          provider,
+          channels,
+          requestedServices,
+          inquiryVolume,
+          currentTools,
+          timeZone
+        }
       })
     });
-    if (!response.ok) {
-      console.error('Resend rejected an AI agent inquiry email.', { status: response.status });
-      return errorResponse(unavailable, 502);
-    }
-    const delivery = await response.json();
-    if (!delivery?.id) {
-      console.error('Resend did not return an inquiry email ID.');
-      return errorResponse(unavailable, 502);
-    }
-
-    const leadsUrl = env.ACES_LEADS_WEBHOOK_URL?.trim();
-    const leadsSecret = env.ACES_INBOUND_LEAD_SECRET?.trim();
-    if (leadsUrl && leadsSecret) {
-      try {
-        const crmRes = await send(leadsUrl, {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${leadsSecret}`,
-            'Content-Type': 'application/json',
-            'Idempotency-Key': `agents-inquiry/${submissionId}`
-          },
-          signal: AbortSignal.timeout(6000),
-          body: JSON.stringify({
-            submissionId,
-            sourceSite: 'agents.acesintelligence.xyz',
-            sourcePage: '/',
-            name,
-            email,
-            companyName: business,
-            industry,
-            region: timeZone,
-            serviceFocus: agentType || requestedServices || 'Custom AI Agent',
-            serviceLine: 'ai_agents',
-            budgetRange,
-            facebookUrl: facebookPage,
-            instagramUrl: instagramProfile,
-            message: [workflow, additionalRequirements].filter(Boolean).join('\n\n'),
-            metadata: {
-              provider,
-              channels,
-              requestedServices,
-              inquiryVolume,
-              currentTools,
-              timeZone
-            }
-          })
-        });
-        if (!crmRes.ok) {
-          console.warn('ACES Leads sync rejected agent inquiry.', { status: crmRes.status });
-        }
-      } catch {
-        console.warn('ACES Leads sync failed for agent inquiry.');
-      }
-    }
-
-    return Response.json({ ok: true });
+    if (!response.ok) return errorResponse(unavailable, 503);
+    const receipt = await response.json();
+    if (receipt?.ok !== true || receipt.submissionId !== submissionId ||
+        typeof receipt.opportunityId !== 'string' || !receipt.opportunityId.trim() ||
+        typeof receipt.emailQueued !== 'boolean') return errorResponse(unavailable, 503);
+    return Response.json({ ok: true, submissionId, opportunityId: receipt.opportunityId, emailQueued: receipt.emailQueued });
   } catch {
-    console.error('AI agent inquiry email request failed.');
-    return errorResponse(unavailable, 502);
+    return errorResponse(unavailable, 503);
   }
 }
 
